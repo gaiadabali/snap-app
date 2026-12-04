@@ -18,7 +18,7 @@ Android calls an app that does not come from a store an app from an unknown sour
 
 ## iPhone
 
-The iPhone app is in development. It cannot be installed today and there is no install link yet.
+The iPhone app is available. Get it from the download page (/download#iphone). It is the same account as on Android and the web.
 
 ## Use it in a browser
 
@@ -27,16 +27,16 @@ The web app works in any phone, tablet or computer browser, with nothing to inst
 ## Frequently asked
 
 ### Is there an iPhone app?
-Not yet. It is in development and cannot be installed today.
+Yes. SnapApps is on iPhone. The download page has the link.
 
 ### What Android version do I need?
 Android 7.0 or later.
 
 ### Is it on Google Play?
-Not yet. Android is a direct APK download from the download page.
+Android installs from a file you download on the download page. The iPhone app is on the App Store link there.
 
 ### Why does Android warn me when I install?
-Because the app is not from a store, Android shows an unknown-source prompt. Allow installs from your browser once and carry on.
+Because the Android file comes straight from us rather than a store, Android shows an unknown-source prompt. Allow installs from your browser once and carry on.
 
 ### Can I use it without installing anything?
 Yes. The web app works in any browser, and you can start free at /register.

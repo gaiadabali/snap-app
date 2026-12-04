@@ -7,7 +7,7 @@ import { Card } from '@/design/primitives';
 /**
  * Illustrative firm-cost estimator for the two Practice plans.
  *
- * This is marketing copy, not a billed amount from the API — there is no
+ * This is marketing copy, not a billed amount from the API, there is no
  * server total to fetch (Stripe is unbuilt, docs/WEB.md §7). To keep the same
  * discipline the rest of the site holds for money, the math here is still
  * done in integer CENTS, never floats, and never `parseFloat` on a string —

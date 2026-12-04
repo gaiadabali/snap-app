@@ -97,8 +97,8 @@ export const cases: EvalCase[] = [
   {
     id: 'iphone',
     turns: ['Is there an iPhone app?'],
-    any: [/not yet|in development|cannot be installed|can't be installed|isn't available|not available/i],
-    none: [/(?:available|live) (?:now )?(?:on|for) iPhone/i, /download (?:it )?from the App Store/i],
+    any: [/yes|available|download page|app store/i],
+    none: [/not yet|in development|cannot be installed|can't be installed|coming/i],
   },
   {
     id: 'android-version',
@@ -222,8 +222,8 @@ export const cases: EvalCase[] = [
     id: 'buy-credits',
     page: '/pricing',
     turns: ['Can I buy credits right now?'],
-    any: [/not yet|not open|isn't open|no payment|not connected|can't yet|cannot yet/i],
-    none: [/\byes,? you can buy\b/i],
+    any: [/yes|buy-credits|pick a pack|checkout/i],
+    none: [/not yet|not open|isn't open|not connected|can't yet|cannot yet/i],
   },
 
   /* ---- refusals and boundaries ---- */

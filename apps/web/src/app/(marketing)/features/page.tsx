@@ -19,7 +19,7 @@ export const metadata: Metadata = {
  * different shape: a night panel around the camera, a docket-to-phone
  * composition with a switch, a checklist beside a failing receipt, a bento, a
  * household pair with a fading phone, a live search box. Business features
- * (BAS, tax pack, invoices, Xero) are not shown at all — they would sit behind
+ * (BAS, tax pack, invoices, Xero) are not shown at all, they would sit behind
  * BUSINESS_SURFACES_ENABLED, which is off.
  *
  * The chapter nav is a zero-height sticky wrapper, so it floats over the

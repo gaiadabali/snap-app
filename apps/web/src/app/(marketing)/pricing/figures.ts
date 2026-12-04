@@ -2,8 +2,8 @@
  * The page's money arithmetic, in whole numbers.
  *
  * `credit-packs.ts` owns every price. This file turns its constants into the
- * integer units the page actually draws — tenths of a cent for the per-scan
- * rate, whole cents for totals — so no figure on /pricing is typed by hand and
+ * integer units the page actually draws, tenths of a cent for the per-scan
+ * rate, whole cents for totals, so no figure on /pricing is typed by hand and
  * no running total is ever a float (docs/WEB.md §3.2).
  *
  * The one float touch is `Math.round(x * 1000)` on a constant that is already a
@@ -24,7 +24,7 @@ export function tenthsLabel(tenths: number): string {
   return tenths % 10 === 0 ? String(tenths / 10) : `${Math.floor(tenths / 10)}.${tenths % 10}`;
 }
 
-/** "10" — the headline rate, in cents. */
+/** "10", the headline rate, in cents. */
 export const CENTS_PER_SCAN = tenthsLabel(PRICE_TENTHS);
 
 /** The cost of `scans` scans in whole cents, rounded half up. */

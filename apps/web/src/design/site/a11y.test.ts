@@ -6,15 +6,17 @@ import { describe, expect, it } from 'vitest';
 /**
  * Regression guards for the 2026-11-27 axe run on snapapps.gaiada.com.
  *
- * 1. `.story-num` (color-contrast): the step numerals were a 13% ink wash,
- *    ~1.2:1. They are now solid tokens, and the active step uses the orange
- *    TEXT colour (--s-brand-text), never the fill orange. The pairs are
- *    computed from the real tokens in site.css and the real rule in story.css.
- * 2. The iPhone "in development" tile is not interactive, so it must not be a
- *    role=button (label-content-name-mismatch).
+ * 1. Step numerals (color-contrast): the old home's `.story-num` was a 13%
+ *    ink wash, ~1.2:1. The redesigned home (`_story/`) numbers its steps with
+ *    `.sa-n`; it must use solid text colours that pass AA on every step ground,
+ *    never the fill orange on a light ground. The pairs are computed from the
+ *    real tokens in site.css and story.css.
+ * 2. The iPhone entry in the get-the-app pair must not be a role=button or
+ *    carry an aria-label that overrides its visible text
+ *    (label-content-name-mismatch). It is now a plain link to /download.
  */
 const SITE = readFileSync(join(__dirname, 'site.css'), 'utf8');
-const STORY = readFileSync(join(__dirname, '..', '..', 'app', '(marketing)', '_home', 'story.css'), 'utf8');
+const STORY = readFileSync(join(__dirname, '..', '..', 'app', '(marketing)', '_story', 'story.css'), 'utf8');
 const INDEX = readFileSync(join(__dirname, 'index.tsx'), 'utf8');
 
 function rgb(hex: string): [number, number, number] {
@@ -49,42 +51,57 @@ const THEMES = {
   dark: { block: DARK, brandText: '#ff8a66', fallbackBrandText: null },
 } as const;
 
-describe.each(Object.entries(THEMES))('.story-num contrast (%s)', (_name, t) => {
+describe.each(Object.entries(THEMES))('site text tokens (%s)', (_name, t) => {
   const grounds = [token(t.block, '--s-bg'), token(t.block, '--s-mist')];
-  // Axe treats 3rem+ bold-ish numerals as large text (3:1); we hold them to 4.5:1 anyway.
-  it.each(grounds)('inactive numeral (--s-ink-3) on %s is AA', (g) => {
+  it.each(grounds)('--s-ink-3 on %s is AA', (g) => {
     expect(ratio(token(t.block, '--s-ink-3'), g)).toBeGreaterThanOrEqual(4.5);
   });
-  it.each(grounds)('active numeral (--s-brand-text) on %s is AA', (g) => {
+  it.each(grounds)('--s-brand-text on %s is AA', (g) => {
     expect(token(t.block, '--s-brand-text')).toBe(t.brandText);
     expect(ratio(token(t.block, '--s-brand-text'), g)).toBeGreaterThanOrEqual(4.5);
   });
-  it('the fill orange is not usable as numeral text on the page ground', () => {
+  it('the fill orange is not usable as text on the page ground', () => {
     expect(ratio(token(LIGHT, '--s-brand'), token(LIGHT, '--s-bg'))).toBeLessThan(4.5);
   });
 });
 
-describe('story.css .story-num uses those tokens', () => {
+describe('_story/story.css step numerals (.sa-n)', () => {
   const rules = STORY.replace(/\/\*[\s\S]*?\*\//g, '');
-  const numRules = [...rules.matchAll(/\.story-num\s*\{([^}]*)\}/g)].map((m) => m[1]!);
-  it('sets only solid token colours (no ink wash, no fill orange)', () => {
-    const colours = numRules.join('\n').match(/color:[^;]+;/g) ?? [];
-    expect(colours.length).toBeGreaterThan(0);
-    for (const c of colours) {
-      expect(c).not.toMatch(/transparent/);
-      expect(c).not.toMatch(/var\(--s-brand\)/);
-      expect(c).toMatch(/--s-ink-3/);
-    }
-    expect(numRules.join('\n')).toMatch(/--s-brand-text/);
+  const scope = rules.slice(0, rules.indexOf('}'));
+  const sa = (name: string) => token(scope, name);
+  const rule = (sel: string) => {
+    const at = rules.indexOf(`${sel} {`);
+    if (at < 0) throw new Error(`rule ${sel} not found`);
+    return rules.slice(at, rules.indexOf('}', at));
+  };
+  const colourVar = (sel: string) => /color:\s*var\((--sa-[a-z-]+)\)/.exec(rule(sel))?.[1];
+
+  it('light steps use the text orange, AA on paper and white', () => {
+    const v = colourVar('.sa-n');
+    expect(v).toBe('--sa-orange-text');
+    expect(sa(v!)).toBe(THEMES.light.brandText);
+    for (const g of [sa('--sa-paper'), '#ffffff']) expect(ratio(sa(v!), g)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('the night step uses a light orange, AA on the ink ground, never the fill orange', () => {
+    const v = colourVar('.sa-step--night .sa-n');
+    expect(v).toBeDefined();
+    expect(v).not.toBe('--sa-orange');
+    expect(ratio(sa(v!), sa('--sa-ink'))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('no numeral rule uses an ink wash', () => {
+    for (const sel of ['.sa-n', '.sa-step--night .sa-n']) expect(rule(sel)).not.toMatch(/transparent|color-mix/);
   });
 });
 
-describe('iPhone "in development" tile', () => {
+describe('iPhone entry in the get-the-app pair', () => {
   const block = INDEX.slice(INDEX.indexOf('export function StoreButtons'), INDEX.indexOf('function AndroidGlyph'));
   it('is not a role=button and carries no aria-label overriding its visible text', () => {
     expect(block).not.toMatch(/role="button"/);
     expect(block).not.toMatch(/aria-label/);
     expect(block).not.toMatch(/tabIndex/);
-    expect(block).toContain('iPhone · in development');
+    expect(block).toContain('Get it for iPhone');
+    expect(block).toMatch(/<Link href="\/download#iphone" className="store">/);
   });
 });

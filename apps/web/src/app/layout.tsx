@@ -44,7 +44,7 @@ const audiowide = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: 'SnapApps — the receipt app that reads every line',
+    default: 'SnapApps: every receipt, every line',
     template: '%s · SnapApps',
   },
   description:
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'SnapApps',
     locale: 'en_AU',
-    images: [{ url: '/brand/og.jpg', width: 1200, height: 630, alt: 'SnapApps — the receipt app that reads every line' }],
+    images: [{ url: '/brand/og.jpg', width: 1200, height: 630, alt: 'SnapApps: every receipt, every line' }],
   },
   twitter: { card: 'summary_large_image', images: ['/brand/og.jpg'] },
 };

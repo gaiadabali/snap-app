@@ -16,7 +16,7 @@ import { CENTS_PER_SCAN, centsToAmount, scansCostCents } from './figures';
  * cent (figures.ts) and totals are whole cents, formatted by `aud()` from a
  * decimal string. Nothing here parses or multiplies a float.
  *
- * The free scans come off the first month only — they are granted once, they
+ * The free scans come off the first month only, they are granted once, they
  * do not reset (see the FAQ). Pack lengths ignore them: they are a separate
  * allowance, spent first.
  *
@@ -98,7 +98,7 @@ export function Estimator() {
           </div>
 
           <p className="small mt-8 max-w-[38ch]">
-            The demo household scanned {SPENDING.receipts} in October. Drag to your own month.
+            A sample household scanned {SPENDING.receipts} in October. Drag to your own month.
           </p>
         </div>
 

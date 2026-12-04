@@ -12,6 +12,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@fontsource/audiowide": "^5.3.0",
     "@snap/api-contract": "workspace:*",
     "@snap/mail-engine": "workspace:*",
     "next": "^15.5.28",

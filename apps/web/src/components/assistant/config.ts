@@ -1,5 +1,5 @@
 /**
- * Snapper, the SnapApp assistant: every word the widget shows, the page-aware
+ * Snapper, the SnapApps assistant: every word the widget shows, the page-aware
  * starters, and the three call-to-action cards (docs/ASSISTANT.md §3, §10).
  *
  * No prices and no free-scan counts are typed here (docs/WEB.md §4.0, the
@@ -63,9 +63,9 @@ export interface CtaCard {
 /** docs/ASSISTANT.md §3: `app` is the Android download, `start` is sign-up, `human` is support. */
 export const CTAS: Record<Cta, CtaCard> = {
   app: {
-    title: 'Get the Android app',
-    text: 'SnapApps installs on Android today. The iPhone app is in development.',
-    label: 'Get the Android app',
+    title: 'Get the app',
+    text: 'SnapApps is on iPhone and Android.',
+    label: 'Get the app',
     href: '/download',
   },
   start: {

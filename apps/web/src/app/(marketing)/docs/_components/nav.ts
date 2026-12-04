@@ -74,7 +74,7 @@ const ALL_DOCS: DocsNavItem[] = [
     group: 'Books and tax',
     business: true,
     title: 'Connecting Xero',
-    summary: 'What syncs, what does not yet, and how to disconnect.',
+    summary: "What syncs, what doesn't, and how to disconnect.",
   },
   {
     href: '/docs/data-retention',

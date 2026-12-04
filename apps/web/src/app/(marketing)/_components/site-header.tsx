@@ -13,7 +13,7 @@ import { ThemeToggle } from './theme-toggle';
  * Download keeps its own slot: the owner once went looking for it and could
  * not find it, and for an app whose premise is photographing a docket in a
  * ute, getting it onto a phone is a primary path. Help replaces Docs in the
- * bar — the docs are one click into it, and "Help" is what a stuck person
+ * bar, the docs are one click into it, and "Help" is what a stuck person
  * looks for.
  */
 export const NAV = [
@@ -30,18 +30,15 @@ function isActive(pathname: string, href: string) {
 
 export function Wordmark({ className }: { className?: string }) {
   return (
-    <Link
-      href="/"
-      aria-label="SnapApps, home"
-      className={cx('flex items-center', className)}
-    >
+    <Link href="/" aria-label="SnapApps, home" className={cx('flex items-center', className)}>
+      {/* Master lockup, never recoloured or rearranged; SnapLockup clamps to the guide minimum. */}
       <SnapLockup height={41} />
     </Link>
   );
 }
 
 /**
- * A floating bar, detached from the top edge — the same shape as the phone
+ * A floating bar, detached from the top edge, the same shape as the phone
  * app's floating tab bar, which is the point: the site's chrome and the
  * product's chrome rhyme.
  */
@@ -151,7 +148,7 @@ export function SiteHeader() {
           </ul>
           <div className="mt-auto flex flex-col gap-3 pt-8">
             <Link href="/register" className="btn btn-primary btn-lg w-full">
-              Start free — no card
+              Start free, no card
             </Link>
             <div className="flex items-center justify-between">
               <Link href="/sign-in" className="btn btn-secondary btn-lg flex-1">

@@ -5,7 +5,7 @@ import { Icon } from '@/design/site/icons';
 
 /**
  * The features hero: the claim on the left, three screens of the app fanned on
- * the right — Home behind-left, the read receipt in front, Budgets behind-right.
+ * the right, Home behind-left, the read receipt in front, Budgets behind-right.
  * The phones are pictures (`aria-hidden`); the two floating cards beside them
  * are real text and say the two things the pictures cannot.
  */

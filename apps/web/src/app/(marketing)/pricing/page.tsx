@@ -8,7 +8,7 @@ import { CreditsInApp } from './credits-in-app';
 import { Estimator } from './estimator';
 import { CENTS_PER_SCAN } from './figures';
 import { Includes } from './includes';
-import { BuyingNote, PackScale } from './pack-scale';
+import { PackScale } from './pack-scale';
 import { PriceStage } from './price-stage';
 import { PricingFaq } from './pricing-faq';
 import './pricing.css';
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * /pricing — rebuilt on the marketing kit (2026-10).
+ * /pricing, rebuilt on the marketing kit (2026-10).
  *
  * The model is unchanged from the 2026-09-17 rewrite: a new account is granted
  * `FREE_SCANS_AT_SIGNUP` scans, then one scan costs one credit, sold in packs
@@ -124,9 +124,6 @@ export default function PricingPage() {
               added at the last step. Prices follow what a scan costs to run, so they move when that does; the questions
               below show the arithmetic.
             </p>
-          </Reveal>
-          <Reveal>
-            <BuyingNote />
           </Reveal>
         </div>
       </section>

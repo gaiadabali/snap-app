@@ -6,7 +6,7 @@ import { Icon, type IconName } from '@/design/site/icons';
 import { ReadingToggle } from './_reading';
 
 /* ═══════════════════════════════════════════════════════════════════════════
- * 1 — Capture. A night panel with the camera at its centre and the four
+ * 1, Capture. A night panel with the camera at its centre and the four
  * things worth knowing about it on the right, tied to the phone by leaders.
  * ═══════════════════════════════════════════════════════════════════════════ */
 
@@ -83,7 +83,7 @@ export function CaptureChapter() {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
- * 2 — Reading. The docket, a switch between "total only" and "every line", and
+ * 2, Reading. The docket, a switch between "total only" and "every line", and
  * the read receipt. The brackets on the docket and the cards in the panel use
  * the same two colours, so the eye joins them without a diagram.
  * ═══════════════════════════════════════════════════════════════════════════ */
@@ -194,7 +194,7 @@ export function ReadingChapter() {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
- * 3 — Checks. A checklist down the left, the failing-receipt screen on the
+ * 3, Checks. A checklist down the left, the failing-receipt screen on the
  * right, and a row of real findings underneath.
  * ═══════════════════════════════════════════════════════════════════════════ */
 

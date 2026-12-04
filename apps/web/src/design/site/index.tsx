@@ -213,14 +213,11 @@ export function Btn({
 }
 
 /**
- * The get-the-app pair.
- *
- * Android is real: a direct APK from /download. iPhone is not installable,
- * and says so as plain visible text: a non-interactive element, not a
- * `role="button"` (nothing to activate, and a role=button whose aria-label
- * differs from its visible text fails axe label-content-name-mismatch), and
- * never an `<a>` without an href (docs/WEB.md §7). Never the stores' own badge artwork:
- * there is no store listing for it to point at.
+ * The get-the-app pair: Android and iPhone, both linking to /download, where
+ * the file, checksum and App Store link live. Both are plain links whose
+ * accessible name is their visible text: no `role="button"`, no overriding
+ * `aria-label` (axe label-content-name-mismatch, 2026-11-27). Never the
+ * stores' own badge artwork (docs/WEB.md §7).
  *
  * Takes no release data on purpose. Reading the manifest would make every
  * page that carries the pair dynamic; the live version, size and checksum
@@ -236,13 +233,13 @@ export function StoreButtons({ className, compact = false }: { className?: strin
           <span className="store-name">Download the app</span>
         </span>
       </Link>
-      <div className="store" data-unavailable>
+      <Link href="/download#iphone" className="store">
         <Icon name="phone" size={24} strokeWidth={1.6} />
         <span>
-          <span className="store-meta">iPhone · in development</span>
-          <span className="store-name">Not yet on iOS</span>
+          <span className="store-meta">{compact ? 'iOS 15+' : 'Get it for iPhone'}</span>
+          <span className="store-name">App Store</span>
         </span>
-      </div>
+      </Link>
     </div>
   );
 }
@@ -373,4 +370,4 @@ export function TextLink({ href, children, className }: { href: string; children
 
 /** The plain statement every figure on the site rests on. */
 export const ILLUSTRATIVE_NOTE =
-  'Screens show the demo workspace. Every figure is illustrative and adds up.';
+  'Example screens. Every figure is made up and adds up.';
