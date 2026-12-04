@@ -25,7 +25,7 @@ export const GST_SHARE_OF_INCLUSIVE = 1 / 11;
 export const CARD_FEE_RATE = 0.0175;
 export const CARD_FEE_FIXED_AUD = 0.3;
 
-/** What SnapApp pays YourTal for the point a bought-credit receipt earns. */
+/** What SnapApps pays YourTal for the point a bought-credit receipt earns. */
 export const POINT_COST_AUD = 0.03;
 
 /** One price, with everything already in it. */
@@ -37,7 +37,7 @@ export const CREDIT_PRICE_AUD = 0.1;
  */
 export const PACK_SIZES = [50, 100, 250] as const;
 
-/** Scans a brand-new account starts with — `usage_grants.source = 'signup_bonus'`. */
+/** Scans a brand-new account starts with, `usage_grants.source = 'signup_bonus'`. */
 export const FREE_SCANS_AT_SIGNUP = 10;
 
 export type CreditPack = {
@@ -47,7 +47,7 @@ export type CreditPack = {
 };
 
 /**
- * Money as a decimal string — `docs/WEB.md` §3.2. `toFixed` is doing rounding
+ * Money as a decimal string, `docs/WEB.md` §3.2. `toFixed` is doing rounding
  * on a float here, which is exactly what that rule exists to prevent
  * elsewhere; it is acceptable at this one boundary because the inputs are a
  * fixed rate and a whole count, and the result is asserted against the

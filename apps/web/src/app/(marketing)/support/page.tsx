@@ -11,8 +11,8 @@ import './support.css';
 export const metadata: Metadata = {
   title: 'Support',
   description: BUSINESS_SURFACES_ENABLED
-    ? 'Help with capture, extraction, BAS, Xero, billing, and your data — plus system status.'
-    : 'Help with capture, reading, GST and tax invoices, credits, and your data — plus system status.',
+    ? 'Help with capture, extraction, BAS, Xero, billing, and your data, plus system status.'
+    : 'Help with capture, reading, GST and tax invoices, credits, and your data, plus system status.',
 };
 
 /**
@@ -24,7 +24,7 @@ const ALL_RESPONSE_TIMES = [
   { plan: 'Free', time: 'Best-effort, typically within 3 business days', note: 'Docs and Support search cover most questions.', business: false },
   { plan: 'Sole Trader', time: 'Within 1 business day', business: true },
   { plan: 'Practice', time: 'Same business day', business: true },
-  { plan: 'Practice Plus', time: 'Priority queue — within 4 business hours', business: true },
+  { plan: 'Practice Plus', time: 'Priority queue, within 4 business hours', business: true },
 ];
 const RESPONSE_TIMES = ALL_RESPONSE_TIMES.filter((r) => BUSINESS_SURFACES_ENABLED || !r.business);
 
@@ -86,7 +86,7 @@ export default function SupportPage() {
             style={{ ['--d' as string]: 2 }}
           >
             Search for a topic, browse by category, or contact us directly. This page covers the
-            product as it actually works — nothing here describes a feature that isn&apos;t shipped.
+            product as it actually works, nothing here describes a feature that isn&apos;t shipped.
           </p>
           <div
             className="mx-auto mt-10 max-w-[40rem]"
@@ -249,7 +249,7 @@ export default function SupportPage() {
                 </table>
               </div>
               <p className="small mt-3">
-                These are targets, not a contractual guarantee — see the{' '}
+                These are targets, not a contractual guarantee, see the{' '}
                 <a href="/legal/terms" className="font-semibold text-[var(--s-blue-text)] hover:underline">
                   Terms of Service
                 </a>
@@ -263,7 +263,7 @@ export default function SupportPage() {
               <h2 className="hd-3">System status</h2>
               <p className="body mt-3 max-w-[60ch]">
                 A manually-maintained snapshot, not a live monitoring feed. If something looks wrong
-                here or in the app and it isn&apos;t reflected below, contact support — that&apos;s
+                here or in the app and it isn&apos;t reflected below, contact support, that&apos;s
                 the fastest way to reach us about an outage.
               </p>
             </Reveal>

@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * /pricing — rebuilt on the marketing kit (2026-10).
+ * /pricing, rebuilt on the marketing kit (2026-10).
  *
  * The model is unchanged from the 2026-09-17 rewrite: a new account is granted
  * `FREE_SCANS_AT_SIGNUP` scans, then one scan costs one credit, sold in packs

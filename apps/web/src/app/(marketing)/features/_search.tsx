@@ -14,7 +14,7 @@ const CATEGORY_ICON: Record<string, IconName> = {
 };
 
 /**
- * Search the demo records by merchant, category or amount — the three things
+ * Search the demo records by merchant, category or amount, the three things
  * the app's own search box takes. It filters the five demo receipts; it is a
  * picture of the behaviour, not a data connection, and says so in its count.
  */
@@ -35,7 +35,7 @@ export function RecordSearch() {
   return (
     <div className="card p-4 sm:p-5">
       <label htmlFor={inputId} className="sr-only">
-        Search the demo receipts by merchant, category or amount
+        Search the sample receipts by merchant, category or amount
       </label>
       <div className="feat-search flex h-[52px] items-center gap-3 rounded-[16px] border border-[var(--s-edge-2)] bg-[var(--s-mist)] px-4 transition-[border-color,box-shadow] duration-200">
         <Icon name="search" size={19} className="shrink-0 text-[var(--s-ink-4)]" />

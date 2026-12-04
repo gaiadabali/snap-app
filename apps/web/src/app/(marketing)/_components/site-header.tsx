@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 import { cx } from '@/design/primitives/cx';
-import { Icon, SnapMark } from '@/design/site/icons';
+import { Icon } from '@/design/site/icons';
 
 import { ThemeToggle } from './theme-toggle';
 
@@ -13,7 +13,7 @@ import { ThemeToggle } from './theme-toggle';
  * Download keeps its own slot: the owner once went looking for it and could
  * not find it, and for an app whose premise is photographing a docket in a
  * ute, getting it onto a phone is a primary path. Help replaces Docs in the
- * bar — the docs are one click into it, and "Help" is what a stuck person
+ * bar, the docs are one click into it, and "Help" is what a stuck person
  * looks for.
  */
 export const NAV = [
@@ -30,19 +30,16 @@ function isActive(pathname: string, href: string) {
 
 export function Wordmark({ className }: { className?: string }) {
   return (
-    <Link
-      href="/"
-      aria-label="SnapApp, home"
-      className={cx('flex items-center gap-2.5 text-[1.0625rem] font-[650] tracking-[-0.03em] text-[var(--s-ink)]', className)}
-    >
-      <SnapMark size={30} className="rounded-[9px] shadow-[0_4px_12px_-4px_rgb(24_120_216_/_0.6)]" />
-      SnapApp
+    <Link href="/" aria-label="SnapApps, home" className={cx('flex items-center', className)}>
+      {/* Master lockup, never recoloured or rearranged. 124px is above the 120px minimum width. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/snapapps-lockup.svg" width={124} height={42} alt="SnapApps" className="h-[42px] w-[124px]" />
     </Link>
   );
 }
 
 /**
- * A floating bar, detached from the top edge — the same shape as the phone
+ * A floating bar, detached from the top edge, the same shape as the phone
  * app's floating tab bar, which is the point: the site's chrome and the
  * product's chrome rhyme.
  */
@@ -152,7 +149,7 @@ export function SiteHeader() {
           </ul>
           <div className="mt-auto flex flex-col gap-3 pt-8">
             <Link href="/register" className="btn btn-primary btn-lg w-full">
-              Start free — no card
+              Start free, no card
             </Link>
             <div className="flex items-center justify-between">
               <Link href="/sign-in" className="btn btn-secondary btn-lg flex-1">

@@ -9,7 +9,7 @@ import { BillingToggle, type BillingPeriod } from './billing-toggle';
 import { PracticeEstimator } from './practice-estimator';
 
 /**
- * Stripe is unbuilt (docs/WEB.md §7) — there is no checkout to send anyone
+ * Stripe is unbuilt (docs/WEB.md §7), there is no checkout to send anyone
  * to. Every CTA below is real and goes somewhere that works today: `/register`
  * for the plan that needs no billing at all, and a mailto contact path for
  * the three paid plans, where a real conversation (and, for practices, an
@@ -50,7 +50,7 @@ function CtaLink({
 
 /**
  * Every dollar figure below is a fixed decimal STRING, authored once from
- * docs/MONETISATION.md §3 — never computed from another number at runtime.
+ * docs/MONETISATION.md §3, never computed from another number at runtime.
  * The annual figures are "2 months free" (10 months billed, not 12) applied
  * by hand at author time, the same way the copy in §3 states it, not by
  * client-side division. That keeps this page honest to the site-wide rule
@@ -88,7 +88,7 @@ function PlanFigure({
       </div>
       {showAnnual ? (
         <div className="mt-1 text-[13px] text-[var(--color-ink-muted)]">
-          Billed <Money amount={annualTotal} /> {perClient ? 'per client ' : ''}annually — 2 months
+          Billed <Money amount={annualTotal} /> {perClient ? 'per client ' : ''}annually, 2 months
           free
         </div>
       ) : (
@@ -120,7 +120,7 @@ export function PricingPlans() {
               For accounting &amp; bookkeeping practices
             </h3>
             <p className="mt-2 max-w-[62ch] text-[15px] text-[var(--color-ink-muted)]">
-              Billed to the firm, one line on one invoice — not ninety-five separate signups. Priced
+              Billed to the firm, one line on one invoice, not ninety-five separate signups. Priced
               under Dext (≈$27/client equivalent) on purpose: the AU tax intelligence is the
               differentiator, not the sticker price.
             </p>
@@ -193,11 +193,11 @@ export function PricingPlans() {
           <div>
             <Badge>No accountant yet</Badge>
             <h3 className="mt-3 text-[22px] font-bold text-[var(--color-ink)]">
-              Working solo — the direct plan
+              Working solo, the direct plan
             </h3>
             <p className="mt-2 max-w-[62ch] text-[15px] text-[var(--color-ink-muted)]">
               {BUSINESS_SURFACES_ENABLED
-                ? "For sole traders who arrive without a firm. It costs more per month than a practice client seat, on purpose — direct customers cost more for us to support, and it gives your accountant a reason to bring you onto a firm plan later. If you already have a bookkeeper, ask them about Practice above; it's the cheaper way in."
+                ? "For sole traders who arrive without a firm. It costs more per month than a practice client seat, on purpose, direct customers cost more for us to support, and it gives your accountant a reason to bring you onto a firm plan later. If you already have a bookkeeper, ask them about Practice above; it's the cheaper way in."
                 : 'For sole traders and tradies working without a firm. Free covers 20 receipts a month with no card; Sole Trader adds realtime extraction, a BAS pack and Xero sync once you outgrow that.'}
             </p>
           </div>
@@ -211,13 +211,13 @@ export function PricingPlans() {
             <div className="mt-4">
               <Money amount={PRICES.free.monthly} className="text-4xl font-bold" />
               <span className="ml-1 text-[14px] font-medium text-[var(--color-ink-muted)]">/mo</span>
-              <div className="mt-1 text-[13px] text-[var(--color-ink-faint)]">The funnel — no card needed</div>
+              <div className="mt-1 text-[13px] text-[var(--color-ink-faint)]">The funnel, no card needed</div>
             </div>
             {/*
               NOT THE SIGNUP BONUS, and not rendered anywhere.
 
               "20 scans/month" is a true statement about the retired monthly
-              tiering this component describes — nothing imports `PricingPlans`
+              tiering this component describes, nothing imports `PricingPlans`
               (see the note at the top of `page.tsx`). Under the model that
               actually ships, a new account is granted `FREE_SCANS_AT_SIGNUP`
               scans once, not an allowance that resets, and every live surface
@@ -227,7 +227,7 @@ export function PricingPlans() {
               would assert "10 scans/month", which is a claim about a product
               that does not exist. If this component is ever brought back, its
               figures have to be re-derived from whatever model it is being
-              brought back for — they are not merely stale, they are about
+              brought back for, they are not merely stale, they are about
               something else. `free-scans.test.ts` scopes its patterns so this
               line cannot trip it, and explains why.
             */}

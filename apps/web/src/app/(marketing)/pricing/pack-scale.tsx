@@ -8,7 +8,7 @@ import { CENTS_PER_SCAN } from './figures';
  *
  * Bar length is the number of scans, so price rides a straight line: double
  * the scans, double the price. The rate column on the right is the same
- * figure on every row, which is the point — there is no volume discount to
+ * figure on every row, which is the point, there is no volume discount to
  * chase and no pack that is the wrong one to buy.
  *
  * Every row is real text (scans, price, rate, GST); the bars are `aria-hidden`

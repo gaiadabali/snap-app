@@ -38,13 +38,13 @@
   --s-ink-3: #67707b;
   --s-ink-4: #9aa2ac;
 
-  --s-blue: #1878d8;
-  --s-blue-2: #0f5bb5;
-  --s-blue-deep: #0a4a96;
-  --s-blue-text: #0f5bb5;
-  --s-blue-soft: #e8f1fc;
-  --s-blue-tint: rgb(24 120 216 / 0.1);
-  --s-cyan: #1ca8db;
+  --s-blue: #ea542d;
+  --s-blue-2: #d2441c;
+  --s-blue-deep: #a8330f;
+  --s-blue-text: #b8381a;
+  --s-blue-soft: #fbe0d9;
+  --s-blue-tint: rgb(234 84 45 / 0.1);
+  --s-cyan: #ea542d;
   --s-green: #1b6e4f;
   --s-green-2: #2c9b6c;
   --s-green-soft: #e3f2ea;
@@ -63,13 +63,13 @@
   --s-night-ink-3: #7d8896;
   --s-night-edge: rgb(255 255 255 / 0.08);
 
-  --s-grad: linear-gradient(135deg, #0f5bb5 0%, #1569be 52%, #0a4a96 100%);
-  --s-grad-bright: linear-gradient(135deg, #1e9de0 0%, #1878d8 55%, #0f5bb5 100%);
+  --s-grad: linear-gradient(135deg, #c2410c 0%, #a8330f 100%);
+  --s-grad-bright: #ea542d;
 
   --s-shadow-1: 0 1px 2px rgb(11 17 26 / 0.04), 0 2px 10px -4px rgb(11 17 26 / 0.06);
   --s-shadow-2: 0 1px 2px rgb(11 17 26 / 0.04), 0 14px 34px -14px rgb(11 17 26 / 0.16);
   --s-shadow-3: 0 2px 6px rgb(11 17 26 / 0.05), 0 40px 80px -32px rgb(11 17 26 / 0.28);
-  --s-shadow-blue: 0 1px 0 rgb(255 255 255 / 0.25) inset, 0 12px 28px -12px rgb(24 120 216 / 0.7);
+  --s-shadow-blue: 0 1px 0 rgb(255 255 255 / 0.25) inset, 0 12px 28px -12px rgb(234 84 45 / 0.6);
 
   --s-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --s-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -115,9 +115,9 @@
     --s-ink-2: #c3cad3;
     --s-ink-3: #8f99a6;
     --s-ink-4: #66707d;
-    --s-blue-text: #7fb4ee;
-    --s-blue-soft: rgb(127 180 238 / 0.12);
-    --s-blue-tint: rgb(127 180 238 / 0.1);
+    --s-blue-text: #ff9a7e;
+    --s-blue-soft: rgb(255 154 126 / 0.12);
+    --s-blue-tint: rgb(255 154 126 / 0.1);
     --s-green: #6fd3ac;
     --s-green-2: #6fd3ac;
     --s-green-soft: rgb(111 211 172 / 0.12);
@@ -161,9 +161,9 @@
   --s-ink-2: #c3cad3;
   --s-ink-3: #8f99a6;
   --s-ink-4: #66707d;
-  --s-blue-text: #7fb4ee;
-  --s-blue-soft: rgb(127 180 238 / 0.12);
-  --s-blue-tint: rgb(127 180 238 / 0.1);
+  --s-blue-text: #ff9a7e;
+  --s-blue-soft: rgb(255 154 126 / 0.12);
+  --s-blue-tint: rgb(255 154 126 / 0.1);
   --s-green: #6fd3ac;
   --s-green-2: #6fd3ac;
   --s-green-soft: rgb(111 211 172 / 0.12);
@@ -235,7 +235,7 @@
 }
 
 .site ::selection {
-  background: rgb(24 120 216 / 0.22);
+  background: rgb(234 84 45 / 0.22);
 }
 
 .site :focus-visible {
@@ -339,7 +339,7 @@
 
 /* The brand gradient set in type. Used on ONE phrase per page at most. */
 .ink-grad {
-  background: linear-gradient(100deg, #1e9de0 0%, #1878d8 45%, #0f5bb5 100%);
+  background: linear-gradient(100deg, #ea542d 0%, #c2410c 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -430,7 +430,7 @@
 }
 
 .btn-primary {
-  color: #fff;
+  color: #0f172a;
   background: var(--s-grad-bright);
   box-shadow: var(--s-shadow-blue);
 }
@@ -439,7 +439,7 @@
   transform: translateY(-1px);
   box-shadow:
     0 1px 0 rgb(255 255 255 / 0.25) inset,
-    0 18px 36px -14px rgb(24 120 216 / 0.8);
+    0 18px 36px -14px rgb(234 84 45 / 0.7);
 }
 
 .btn-secondary {
@@ -598,8 +598,8 @@
   --s-edge-2: rgb(255 255 255 / 0.14);
   --s-card: var(--s-night-2);
   --s-mist: var(--s-night-2);
-  --s-blue-text: #7fb4ee;
-  --s-blue-soft: rgb(127 180 238 / 0.12);
+  --s-blue-text: #ff9a7e;
+  --s-blue-soft: rgb(255 154 126 / 0.12);
   --s-green: #6fd3ac;
   --s-green-2: #6fd3ac;
   --s-green-soft: rgb(111 211 172 / 0.12);
@@ -614,7 +614,7 @@
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(60% 50% at 50% 0%, rgb(24 120 216 / 0.22), transparent 70%),
+    radial-gradient(60% 50% at 50% 0%, rgb(234 84 45 / 0.18), transparent 70%),
     radial-gradient(40% 40% at 90% 100%, rgb(28 168 219 / 0.1), transparent 70%);
 }
 
@@ -637,7 +637,7 @@
   inset: auto;
   border-radius: 999px;
   filter: blur(60px);
-  background: radial-gradient(closest-side, rgb(30 157 224 / 0.35), rgb(24 120 216 / 0.16) 55%, transparent);
+  background: radial-gradient(closest-side, rgb(234 84 45 / 0.3), rgb(234 84 45 / 0.12) 55%, transparent);
 }
 
 /* A dotted field that fades out — the camera's focusing grid. */
@@ -749,7 +749,7 @@
   border-radius: 24px;
   background: var(--s-grad);
   color: #fff;
-  box-shadow: 0 12px 22px -10px rgb(10 74 150 / 0.55);
+  box-shadow: 0 12px 22px -10px rgb(168 51 15 / 0.45);
   overflow: hidden;
 }
 
@@ -787,7 +787,7 @@
   color: #fff;
   display: grid;
   place-items: center;
-  box-shadow: 0 12px 22px -8px rgb(10 74 150 / 0.65), 0 0 0 5px var(--a-ground);
+  box-shadow: 0 12px 22px -8px rgb(168 51 15 / 0.5), 0 0 0 5px var(--a-ground);
 }
 
 /* Tilt. A phone held at an angle, not lying flat on the page. */
@@ -824,81 +824,39 @@
  * app/layout.tsx sets `data-in`. Variants: up (default), fade, scale, left,
  * right, blur. `--d` staggers in 80ms steps. */
 
+/* Reveal degrades to visible (2026-12-04). A start state never hides content:
+   a full-page capture, a crawler or a reader without the observer sees every
+   section finished. The rise is a short settle of the box, not a fade-in. */
 .motion [data-reveal]:not([data-in]) {
-  opacity: 0;
-  transform: translate3d(0, 28px, 0);
+  transform: translate3d(0, 12px, 0);
 }
 
-.motion [data-reveal="fade"]:not([data-in]) {
-  transform: none;
-}
-
-.motion [data-reveal="scale"]:not([data-in]) {
-  transform: scale(0.94);
-}
-
-.motion [data-reveal="left"]:not([data-in]) {
-  transform: translate3d(-36px, 0, 0);
-}
-
+.motion [data-reveal="fade"]:not([data-in]),
+.motion [data-reveal="blur"]:not([data-in]),
+.motion [data-reveal="scale"]:not([data-in]),
+.motion [data-reveal="left"]:not([data-in]),
 .motion [data-reveal="right"]:not([data-in]) {
-  transform: translate3d(36px, 0, 0);
-}
-
-.motion [data-reveal="blur"]:not([data-in]) {
-  transform: translate3d(0, 14px, 0);
-  filter: blur(10px);
+  transform: translate3d(0, 8px, 0);
 }
 
 .motion [data-reveal] {
-  transition:
-    opacity 0.9s var(--s-ease),
-    transform 1.1s var(--s-ease),
-    filter 0.9s var(--s-ease);
-  transition-delay: calc(var(--d, 0) * 80ms);
+  transition: transform 0.7s var(--s-ease);
+  transition-delay: calc(var(--d, 0) * 60ms);
 }
 
-/* Children of a stagger group reveal in turn when the GROUP enters. */
 .motion [data-stagger]:not([data-in]) > * {
-  opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  transform: translate3d(0, 8px, 0);
 }
 
 .motion [data-stagger] > * {
-  transition: opacity 0.8s var(--s-ease), transform 1s var(--s-ease);
+  transition: transform 0.7s var(--s-ease);
 }
 
-.motion [data-stagger] > *:nth-child(2) { transition-delay: 70ms; }
-.motion [data-stagger] > *:nth-child(3) { transition-delay: 140ms; }
-.motion [data-stagger] > *:nth-child(4) { transition-delay: 210ms; }
-.motion [data-stagger] > *:nth-child(5) { transition-delay: 280ms; }
-.motion [data-stagger] > *:nth-child(6) { transition-delay: 350ms; }
-.motion [data-stagger] > *:nth-child(7) { transition-delay: 420ms; }
-.motion [data-stagger] > *:nth-child(8) { transition-delay: 490ms; }
-.motion [data-stagger] > *:nth-child(n + 9) { transition-delay: 560ms; }
-
-/* A bar that grows to its value once it is seen. Width is the value; the
-   transform only runs under .motion, so without it the bar is just drawn. */
-.motion [data-reveal] .grow-x,
-.motion [data-stagger] .grow-x {
-  transform-origin: left center;
-  transition: transform 1.3s var(--s-ease) 0.25s;
-}
-
-.motion [data-reveal]:not([data-in]) .grow-x,
-.motion [data-stagger]:not([data-in]) .grow-x {
-  transform: scaleX(0);
-}
-
-.motion [data-reveal] .grow-y {
-  transform-origin: bottom center;
-  transition: transform 1.2s var(--s-ease);
-  transition-delay: calc(0.2s + var(--i, 0) * 0.09s);
-}
-
-.motion [data-reveal]:not([data-in]) .grow-y {
-  transform: scaleY(0);
-}
+.motion [data-stagger] > *:nth-child(2) { transition-delay: 50ms; }
+.motion [data-stagger] > *:nth-child(3) { transition-delay: 100ms; }
+.motion [data-stagger] > *:nth-child(4) { transition-delay: 150ms; }
+.motion [data-stagger] > *:nth-child(5) { transition-delay: 200ms; }
+.motion [data-stagger] > *:nth-child(n + 6) { transition-delay: 250ms; }
 
 /* A ring that draws to its value: set --p (0–100) on the svg circle. */
 .ring-draw {
@@ -910,9 +868,6 @@
   transition: stroke-dashoffset 1.6s var(--s-ease) 0.3s;
 }
 
-.motion [data-reveal]:not([data-in]) .ring-draw {
-  stroke-dashoffset: 100;
-}
 
 /* ── Scroll-driven extras ───────────────────────────────────────────────── *
  * Movement only. A browser without timelines gets the element where it is. */

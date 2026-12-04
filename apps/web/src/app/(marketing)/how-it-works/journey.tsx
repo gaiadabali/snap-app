@@ -7,8 +7,8 @@ import { CaptureVisual, CheckVisual, ReadVisual, RecordVisual, UploadVisual } fr
 /**
  * The journey: five stations on one vertical rail.
  *
- * The rail is drawn per station — each owns the stretch that leads to the next
- * node — so each stretch can fill as it crosses the reading line, and the
+ * The rail is drawn per station, each owns the stretch that leads to the next
+ * node, so each stretch can fill as it crosses the reading line, and the
  * stretches chain into one line (see `.hiw-fill` in how-it-works.css). That is
  * a CSS scroll-driven animation inside `@supports`: browsers without it show
  * the rail fully drawn, and nothing is ever hidden by it.

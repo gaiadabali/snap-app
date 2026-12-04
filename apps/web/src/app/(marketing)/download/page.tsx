@@ -19,9 +19,9 @@ import { InertDownloadControl } from './inert-control';
 const PUBLIC_URL = process.env.WEB_PUBLIC_URL ?? 'http://127.0.0.1:3000';
 const PAGE_URL = `${PUBLIC_URL}/download`;
 
-const TITLE = 'Download SnapApp for Android and iPhone (iOS in development)';
+const TITLE = 'Download SnapApps for Android (iPhone coming)';
 const DESCRIPTION =
-  'Get the SnapApp Android APK today, with a verifiable SHA-256 checksum and step-by-step install instructions. The iPhone (iOS) app is in active development — see what it will do and get notified at launch.';
+  'Get the SnapApps Android APK today, with a verifiable SHA-256 checksum and step-by-step install instructions. The iPhone app is coming. See what it will do and get notified when it lands.';
 
 export const metadata: Metadata = {
   title: 'Download',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: PAGE_URL,
-    siteName: 'SnapApp',
+    siteName: 'SnapApps',
     type: 'website',
     locale: 'en_AU',
   },
@@ -50,12 +50,12 @@ const ANDROID_STEPS = [
   },
   {
     title: 'Open the downloaded file',
-    body: 'Find "SnapApp" in your Downloads or notification shade and tap it. Android will show the permissions the app asks for — camera, for photographing receipts — then tap Install.',
+    body: 'Find "SnapApps" in your Downloads or notification shade and tap it. Android will show the permissions the app asks for, camera, for photographing receipts, then tap Install.',
     optional: false,
   },
   {
     title: 'Optional: check the file is exactly what we built',
-    body: "If your file manager can show a file's SHA-256, compare it to the checksum on this page before installing. They should match exactly. If you don't know how to do this, it's fine to skip — most people do.",
+    body: "If your file manager can show a file's SHA-256, compare it to the checksum on this page before installing. They should match exactly. If you don't know how to do this, it's fine to skip, most people do.",
     optional: true,
   },
 ];
@@ -63,7 +63,7 @@ const ANDROID_STEPS = [
 /**
  * What the iPhone app is meant to do: the shipped personal release only. The
  * earlier list led with BAS export and Xero sync, which the app does not show
- * today, and "same accuracy" — an accuracy claim (design/site/README.md).
+ * today, and "same accuracy", an accuracy claim (design/site/README.md).
  */
 const IOS_FEATURES = [
   'Photograph a receipt and have every line read and priced',
@@ -75,7 +75,7 @@ const IOS_FEATURES = [
 /**
  * SoftwareApplication structured data for both platforms. Android is
  * reported as a real, available (beta-channel) app. iOS is reported
- * honestly as in development — no `offers`/availability claim that would
+ * honestly as in development, no `offers`/availability claim that would
  * imply it can be installed today, because a false download claim in
  * structured data is the kind of thing that draws a manual action, and it
  * would undercut the SEO this section exists to build.
@@ -86,7 +86,7 @@ function buildJsonLd(android: ReturnType<typeof getRelease>, ios: ReturnType<typ
     '@graph': [
       {
         '@type': 'SoftwareApplication',
-        name: 'SnapApp',
+        name: 'SnapApps',
         operatingSystem: 'ANDROID',
         applicationCategory: 'BusinessApplication',
         applicationSubCategory: 'Tax and expense compliance',
@@ -107,12 +107,12 @@ function buildJsonLd(android: ReturnType<typeof getRelease>, ios: ReturnType<typ
       },
       {
         '@type': 'SoftwareApplication',
-        name: 'SnapApp',
+        name: 'SnapApps',
         operatingSystem: 'IOS',
         applicationCategory: 'BusinessApplication',
         applicationSubCategory: 'Tax and expense compliance',
         url: PAGE_URL,
-        releaseNotes: 'In active development — not yet available for download.',
+        releaseNotes: 'In active development, not yet available for download.',
         // Honest, non-purchasable state: PreOrder communicates "not currently
         // obtainable" without asserting a live download that does not exist.
         offers: {
@@ -127,7 +127,7 @@ function buildJsonLd(android: ReturnType<typeof getRelease>, ios: ReturnType<typ
 }
 
 // Async, and uncached, because the Android build is read from the API at
-// render time rather than hardcoded — see `getAndroidRelease`.
+// render time rather than hardcoded, see `getAndroidRelease`.
 export const dynamic = 'force-dynamic';
 
 export default async function DownloadPage() {
@@ -174,7 +174,7 @@ export default async function DownloadPage() {
                 suppressHydrationWarning
                 style={{ ['--d' as string]: 1 }}
               >
-                Get SnapApp on <span className="ink-grad">Android.</span>
+                Get SnapApps on <span className="ink-grad">Android.</span>
               </h1>
 
               <p
@@ -280,7 +280,7 @@ export default async function DownloadPage() {
                   <CopyableChecksum sha256={android.sha256 ?? ''} />
                 </div>
                 <p className="small mt-3">
-                  The optional last install step is how to compare it. Skipping it is fine — most
+                  The optional last install step is how to compare it. Skipping it is fine, most
                   people do.
                 </p>
               </div>
@@ -290,7 +290,7 @@ export default async function DownloadPage() {
               <h2 className="hd-3">Installing the APK, step by step</h2>
               <p className="body mt-3 max-w-[44ch]">
                 This app doesn&apos;t come from the Play Store yet, so Android calls it an app from
-                an &quot;unknown source&quot; — that just means it isn&apos;t from a store, not that
+                an &quot;unknown source&quot;, that just means it isn&apos;t from a store, not that
                 anything is wrong. Here&apos;s exactly what to expect.
               </p>
               <ol className="dl-steps mt-8">
@@ -327,25 +327,25 @@ export default async function DownloadPage() {
             className="mb-12"
           />
           <div className="grid gap-5 lg:grid-cols-2">
-            {/* iPhone — full weight, honest, non-actionable */}
+            {/* iPhone, full weight, honest, non-actionable */}
             <Reveal className="h-full">
               <ReleaseCard
                 platform="iPhone"
-                title="SnapApp for iPhone"
+                title="SnapApps for iPhone"
                 status="In development"
                 statusTone="warn"
                 lede={
                   <>
                     The iPhone build is being actively worked on. Apple doesn&apos;t allow a public
-                    .ipa download in any case — every iOS app reaches phones through Apple&apos;s own
-                    TestFlight channel first, then the App Store — and we&apos;ll open TestFlight
+                    .ipa download in any case, every iOS app reaches phones through Apple&apos;s own
+                    TestFlight channel first, then the App Store, and we&apos;ll open TestFlight
                     here the moment there is a build worth putting in front of people.
                   </>
                 }
                 action={
                   <InertDownloadControl
                     label="Not yet available on iOS"
-                    statusText="In development — no install link exists yet"
+                    statusText="iPhone is coming, no install link yet"
                   />
                 }
               >

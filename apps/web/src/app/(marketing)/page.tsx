@@ -1,46 +1,14 @@
 import type { Metadata } from 'next';
 
 import { assertNoPlaceholdersInProduction } from './_components/proof-data';
-import { HomeBento } from './_home/bento';
-import { HomeCompare } from './_home/compare';
-import { HomeCta } from './_home/cta';
-import { HomeFaq } from './_home/faq';
-import { HomeHero } from './_home/hero';
-import { HomePricing } from './_home/pricing-teaser';
-import { HomeSplit } from './_home/split';
-import { HomeStory } from './_home/story';
-import { HomeTrust } from './_home/trust';
+import { HomeStory } from './_story/story';
 
 export const metadata: Metadata = {
-  title: { absolute: 'SnapApp — the receipt app that reads every line' },
+  title: { absolute: 'SnapApps: every receipt, every line, free to start' },
   description:
-    'Photograph a receipt. SnapApp reads every line, splits GST-free from taxable, checks it is a valid tax invoice and keeps a true copy for five years. Ten scans free, then 10 cents a scan.',
+    'Snap a receipt and every line is read. SnapApps tracks your spending, watches your budgets, spots odd charges and sends your deductions to Free Tax Returns. Ten scans free, then 10 cents a scan.',
 };
 
-/**
- * The home page — an app's landing page, in the order a visitor's questions
- * arrive:
- *
- *   what is it            → hero: the claim, the phone, get the app
- *   how does it work      → story: snap, read, sorted (a pinned phone)
- *   why not my scanner    → split: one docket, two tax answers
- *   what else does it do  → bento: everything after the snap
- *   can I trust it        → trust: the night section
- *   versus what I use now → compare
- *   what does it cost     → pricing
- *   the leftovers         → faq
- *   go                    → cta
- *
- * POSITIONING (2026-10-20). The app ships as the personal release
- * (docs/ECOSYSTEM.md D34): business surfaces — BAS, tax pack, deductions,
- * invoices, mileage, practices — are switched off in the app. This page sells
- * what ships: per-line reading with the GST split and tax-invoice checks
- * (which the personal app does), and the money features around it. Anything
- * business stays behind BUSINESS_SURFACES_ENABLED, never in the default page.
- *
- * Every figure comes from `design/site/demo.ts`, one demo household through
- * one October, and `demo.test.ts` proves it adds up.
- */
 /**
  * The testimonial guard, armed here because this page is always built.
  *
@@ -53,17 +21,5 @@ export const metadata: Metadata = {
 assertNoPlaceholdersInProduction();
 
 export default function HomePage() {
-  return (
-    <>
-      <HomeHero />
-      <HomeStory />
-      <HomeSplit />
-      <HomeBento />
-      <HomeTrust />
-      <HomeCompare />
-      <HomePricing />
-      <HomeFaq />
-      <HomeCta />
-    </>
-  );
+  return <HomeStory />;
 }

@@ -6,7 +6,7 @@ import { Icon, type IconName } from '@/design/site/icons';
 import { ReadingToggle } from './_reading';
 
 /* ═══════════════════════════════════════════════════════════════════════════
- * 1 — Capture. A night panel with the camera at its centre and the four
+ * 1, Capture. A night panel with the camera at its centre and the four
  * things worth knowing about it on the right, tied to the phone by leaders.
  * ═══════════════════════════════════════════════════════════════════════════ */
 
@@ -83,7 +83,7 @@ export function CaptureChapter() {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
- * 2 — Reading. The docket, a switch between "total only" and "every line", and
+ * 2, Reading. The docket, a switch between "total only" and "every line", and
  * the read receipt. The brackets on the docket and the cards in the panel use
  * the same two colours, so the eye joins them without a diagram.
  * ═══════════════════════════════════════════════════════════════════════════ */
@@ -161,7 +161,7 @@ export function ReadingChapter() {
         <SectionHead
           align="split"
           title={<span id="reading-h">Milk and a flat white are not taxed the same.</span>}
-          lede="Plain food is GST-free. Hot food and soft drink are not. One docket can carry both, so SnapApp reads each line's price, quantity and tax treatment instead of guessing from the total."
+          lede="Plain food is GST-free. Hot food and soft drink are not. One docket can carry both, so SnapApps reads each line's price, quantity and tax treatment instead of guessing from the total."
         />
 
         <div className="mt-16 grid items-center gap-12 lg:mt-20 lg:grid-cols-[290px_minmax(0,1fr)_260px] lg:gap-[60px] xl:grid-cols-[310px_minmax(0,1fr)_300px]">
@@ -194,7 +194,7 @@ export function ReadingChapter() {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
- * 3 — Checks. A checklist down the left, the failing-receipt screen on the
+ * 3, Checks. A checklist down the left, the failing-receipt screen on the
  * right, and a row of real findings underneath.
  * ═══════════════════════════════════════════════════════════════════════════ */
 
@@ -218,7 +218,7 @@ export function ChecksChapter() {
             </Reveal>
             <Reveal delay={1}>
               <p className="lede mt-6 max-w-[40ch]">
-                A GST credit only holds if the invoice behind it follows the ATO&rsquo;s rules. SnapApp checks
+                A GST credit only holds if the invoice behind it follows the ATO&rsquo;s rules. SnapApps checks
                 each one the moment a docket is read.
               </p>
             </Reveal>

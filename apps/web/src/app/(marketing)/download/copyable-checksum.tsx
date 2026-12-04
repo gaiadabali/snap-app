@@ -7,7 +7,7 @@ import { Icon } from '@/design/site/icons';
 /**
  * The SHA-256 shown on the page, with a copy button. It exists so someone who
  * side-loaded the APK outside the Play Store can actually verify what they
- * installed — showing it and making it easy to copy is the whole point.
+ * installed, showing it and making it easy to copy is the whole point.
  *
  * With no build published there is no hash to show; the block says so rather
  * than rendering an empty box with a copy button that copies nothing.

@@ -5,7 +5,7 @@ import { Icon } from '@/design/site/icons';
 
 /**
  * The features hero: the claim on the left, three screens of the app fanned on
- * the right — Home behind-left, the read receipt in front, Budgets behind-right.
+ * the right, Home behind-left, the read receipt in front, Budgets behind-right.
  * The phones are pictures (`aria-hidden`); the two floating cards beside them
  * are real text and say the two things the pictures cannot.
  */
@@ -28,7 +28,7 @@ export function FeaturesHero() {
 
             <Reveal delay={3}>
               <p className="lede mt-7 max-w-[34rem]">
-                SnapApp reads every line, splits the GST, checks the tax invoice rules and keeps a true copy
+                SnapApps reads every line, splits the GST, checks the tax invoice rules and keeps a true copy
                 for five years. Then it works out what is safe to spend. Six chapters, everything the app does
                 now.
               </p>

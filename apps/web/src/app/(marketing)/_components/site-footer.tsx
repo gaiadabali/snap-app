@@ -2,7 +2,6 @@ import Link from 'next/link';
 
 import { BUSINESS_SURFACES_ENABLED } from '@/lib/features';
 import { ILLUSTRATIVE_NOTE, StoreButtons } from '@/design/site';
-import { SnapMark } from '@/design/site/icons';
 
 const COLUMNS: Array<{ heading: string; links: Array<{ href: string; label: string }> }> = [
   {
@@ -39,6 +38,14 @@ const COLUMNS: Array<{ heading: string; links: Array<{ href: string; label: stri
     ],
   },
   {
+    heading: 'Same group',
+    links: [
+      { href: 'https://freetaxreturns.com.au', label: 'Free Tax Returns' },
+      { href: 'https://spambank.gaiada.com', label: 'SpamBank' },
+      { href: 'https://yourtal.gaiada.com', label: 'YourTal' },
+    ],
+  },
+  {
     heading: 'Legal',
     links: [
       { href: '/legal/privacy', label: 'Privacy' },
@@ -51,20 +58,20 @@ const COLUMNS: Array<{ heading: string; links: Array<{ href: string; label: stri
 export function SiteFooter() {
   return (
     <footer className="relative overflow-hidden border-t border-[var(--s-edge)] bg-[var(--s-bg)]">
-      <div className="shell pt-20 pb-10">
-        <div className="grid gap-14 lg:grid-cols-[1.35fr_1.65fr]">
+      <div className="shell pt-16 pb-10">
+        <div className="grid gap-12 lg:grid-cols-[1.1fr_1.9fr]">
           <div>
-            <Link href="/" className="inline-flex items-center gap-3" aria-label="SnapApp, home">
-              <SnapMark size={40} className="rounded-[11px]" />
-              <span className="text-[1.35rem] font-[650] tracking-[-0.035em]">SnapApp</span>
+            <Link href="/" className="inline-flex" aria-label="SnapApps, home">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/snapapps-lockup.svg" width={160} height={54} alt="SnapApps" className="h-[54px] w-[160px]" />
             </Link>
-            <p className="body mt-5 max-w-[34ch]">
-              The receipt app that reads every line. Built in Australia, for the way Australians are taxed.
+            <p className="body mt-5 max-w-[36ch]">
+              Receipts, bills and statements in one place, with your tax return in mind. Made in Australia.
             </p>
             <StoreButtons className="mt-8" compact />
           </div>
 
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:grid-cols-4">
             {COLUMNS.map((col) => (
               <div key={col.heading}>
                 <h2 className="text-[0.8125rem] font-semibold tracking-[-0.005em] text-[var(--s-ink)]">
@@ -87,19 +94,16 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-3 border-t border-[var(--s-edge)] pt-8 text-[0.8125rem] text-[var(--s-ink-4)] sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} SnapApp. Made in Australia.</span>
+        <div className="mt-14 flex flex-col gap-3 border-t border-[var(--s-edge)] pt-8 text-[0.8125rem] text-[var(--s-ink-3)] sm:flex-row sm:items-center sm:justify-between">
+          <span>
+            © {new Date().getFullYear()} SnapApps. Part of{' '}
+            <a href="https://god.gaiada.com" className="underline underline-offset-2 hover:text-[var(--s-ink)]">
+              Global Omni Data
+            </a>
+            .
+          </span>
           <span>{ILLUSTRATIVE_NOTE} Not tax advice.</span>
         </div>
-      </div>
-
-      {/* The name, set very large and cut off by the page edge. */}
-      <div
-        aria-hidden
-        className="pointer-events-none select-none px-3 text-center font-[700] leading-[0.78] tracking-[-0.07em] text-[var(--s-mist-2)]"
-        style={{ fontSize: 'clamp(4.5rem, 19vw, 17rem)', marginBottom: '-0.12em' }}
-      >
-        SnapApp
       </div>
     </footer>
   );

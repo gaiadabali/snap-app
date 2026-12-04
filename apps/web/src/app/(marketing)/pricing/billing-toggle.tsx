@@ -7,7 +7,7 @@ import { cx } from '@/design/primitives';
 export type BillingPeriod = 'monthly' | 'annual';
 
 /**
- * Pure UI state — which of two pre-computed figures to show. No money math
+ * Pure UI state, which of two pre-computed figures to show. No money math
  * happens here or anywhere on the client; every dollar figure this toggle
  * reveals is a fixed string authored in page.tsx, per docs/WEB.md §3.2.
  */
@@ -32,7 +32,7 @@ export function BillingToggle({
       {(
         [
           { key: 'monthly', label: 'Monthly' },
-          { key: 'annual', label: 'Annual — 2 months free' },
+          { key: 'annual', label: 'Annual, 2 months free' },
         ] as const
       ).map((opt) => (
         <button

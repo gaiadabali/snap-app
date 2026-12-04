@@ -17,13 +17,13 @@ export function ReleaseCard({
   children,
   className,
 }: {
-  /** "Android" or "iPhone" — the small label above the title. */
+  /** "Android" or "iPhone", the small label above the title. */
   platform: string;
   title: string;
   status: string;
   statusTone?: 'good' | 'warn' | 'neutral';
   lede: ReactNode;
-  /** The download control — live or inert. */
+  /** The download control, live or inert. */
   action: ReactNode;
   /** Spec rows, checksum, anything else below the action. */
   children?: ReactNode;

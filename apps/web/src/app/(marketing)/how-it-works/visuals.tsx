@@ -345,7 +345,7 @@ export function RecordVisual() {
 
 const DGM_LABEL = 'font-mono text-[0.6875rem] tracking-[0.01em] text-[var(--s-ink-3)]';
 
-/** 01 — the original, kept; everything else is derived from it. */
+/** 01, the original, kept; everything else is derived from it. */
 export function OriginalDiagram() {
   return (
     <div aria-hidden className="flex flex-col gap-3">
@@ -372,7 +372,7 @@ export function OriginalDiagram() {
   );
 }
 
-/** 02 — one photo, many numbered readings. */
+/** 02, one photo, many numbered readings. */
 export function VersionsDiagram() {
   const runs = [
     { n: 1, w: 52, latest: false },
@@ -404,7 +404,7 @@ export function VersionsDiagram() {
   );
 }
 
-/** 03 — in equals out. */
+/** 03, in equals out. */
 export function BalanceDiagram() {
   return (
     <div aria-hidden className="flex flex-col gap-3.5">
@@ -428,7 +428,7 @@ export function BalanceDiagram() {
   );
 }
 
-/** 04 — a figure is characters, not a float. */
+/** 04, a figure is characters, not a float. */
 export function DecimalDiagram() {
   const chars = ['"', ...BUDGET.left.split(''), '"'];
   return (

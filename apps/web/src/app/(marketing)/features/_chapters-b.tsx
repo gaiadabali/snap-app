@@ -17,7 +17,7 @@ import { FREE_SCANS_AT_SIGNUP } from '../pricing/credit-packs';
 import { RecordSearch } from './_search';
 
 /* ═══════════════════════════════════════════════════════════════════════════
- * 4 — Money. A bento of four different cards: one big blue number with the
+ * 4, Money. A bento of four different cards: one big blue number with the
  * Budgets screen rising out of it, weekly bars, recurring, goals.
  * ═══════════════════════════════════════════════════════════════════════════ */
 
@@ -32,7 +32,7 @@ export function MoneyChapter() {
         />
 
         <Reveal stagger className="mt-14 grid gap-4 lg:mt-20 lg:grid-cols-12">
-          {/* Budgets — the big number */}
+          {/* Budgets, the big number */}
           <div
             className="card relative flex flex-col gap-8 p-7 text-white sm:flex-row sm:justify-between sm:p-10 lg:col-span-7"
             style={{ background: 'var(--s-grad)', borderColor: 'rgb(255 255 255 / 0.12)' }}
@@ -61,7 +61,7 @@ export function MoneyChapter() {
             </div>
           </div>
 
-          {/* Analytics — weekly bars and where it went */}
+          {/* Analytics, weekly bars and where it went */}
           <div className="card p-7 sm:p-8 lg:col-span-5">
             <div className="flex items-center gap-3">
               <IconTile name="chart" size={40} />
@@ -158,7 +158,7 @@ export function MoneyChapter() {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
- * 5 — Household. Text and a "two phones, one number" pair on the left; the
+ * 5, Household. Text and a "two phones, one number" pair on the left; the
  * People screen on the right, fading out at the bottom like it is rising.
  * ═══════════════════════════════════════════════════════════════════════════ */
 
@@ -235,7 +235,7 @@ export function HouseholdChapter() {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
- * 6 — Records. The phone on the left, a live search box on the right.
+ * 6, Records. The phone on the left, a live search box on the right.
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 export function RecordsChapter() {
@@ -264,7 +264,7 @@ export function RecordsChapter() {
             </Reveal>
             <Reveal delay={1}>
               <p className="lede mt-6 max-w-[44ch]">
-                Records have to be kept for five years. SnapApp keeps the original photo and what it read from
+                Records have to be kept for five years. SnapApps keeps the original photo and what it read from
                 it together, as a true copy.
               </p>
             </Reveal>

@@ -239,13 +239,13 @@ export function StoreButtons({ className, compact = false }: { className?: strin
         role="button"
         tabIndex={0}
         aria-disabled="true"
-        aria-label="iPhone app: in development, not yet installable"
+        aria-label="iPhone app: coming, not yet installable"
         className="store"
       >
         <Icon name="phone" size={24} strokeWidth={1.6} />
         <span>
-          <span className="store-meta">iPhone · in development</span>
-          <span className="store-name">Not yet on iOS</span>
+          <span className="store-meta">iPhone</span>
+          <span className="store-name">Coming soon</span>
         </span>
       </span>
     </div>
@@ -378,4 +378,4 @@ export function TextLink({ href, children, className }: { href: string; children
 
 /** The plain statement every figure on the site rests on. */
 export const ILLUSTRATIVE_NOTE =
-  'Screens show the demo workspace. Every figure is illustrative and adds up.';
+  'Sample screens. Every figure is made up and adds up.';

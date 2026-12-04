@@ -10,7 +10,7 @@ import { CENTS_PER_SCAN } from './figures';
 const PAID_SLOTS = 4;
 
 /**
- * The hero's price, as the picture. One figure — the per-scan rate, derived —
+ * The hero's price, as the picture. One figure, the per-scan rate, derived —
  * and under it the shape of the model: the free scans, then one credit each.
  *
  * The strip is `aria-hidden`; its caption is the real text. The scan line that

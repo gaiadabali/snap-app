@@ -1,7 +1,7 @@
 /**
  * Marketing icon set.
  *
- * Hand-rolled inline SVGs rather than an icon-library dependency — this is a
+ * Hand-rolled inline SVGs rather than an icon-library dependency, this is a
  * handful of glyphs used deliberately, not a wall of decorative emoji (see
  * docs/WEB.md §4, "what reads as generic"). Stroke-based, single colour via
  * `currentColor` so they inherit tone from whatever wraps them and need no

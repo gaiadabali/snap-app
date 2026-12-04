@@ -2,17 +2,17 @@ import { Icon } from '@/design/site';
 
 /**
  * A download control that is visibly present, focusable, and announced by
- * assistive tech as unavailable — but genuinely cannot be activated.
+ * assistive tech as unavailable, but genuinely cannot be activated.
  *
  * Deliberately NOT `<button disabled>`: a disabled button is pulled out of
  * the accessibility tree entirely, so a screen reader user tabbing through
  * the page does not even learn it exists. Deliberately NOT a bare `<a>` with
- * no `href` either — that is not a link at all, and communicates nothing.
+ * no `href` either, that is not a link at all, and communicates nothing.
  *
  * Instead this is a `<span>` with `role="button"`, `tabIndex={0}` (so Tab
  * still stops on it) and `aria-disabled="true"` (so AT announces "button,
- * dimmed/unavailable" rather than silently skipping it), and — this is the
- * part that actually matters — no click handler and no href of any kind. A
+ * dimmed/unavailable" rather than silently skipping it), and, this is the
+ * part that actually matters, no click handler and no href of any kind. A
  * click, an Enter, or a Space on this element does precisely nothing,
  * because nothing was ever wired to listen for them. There is no JS on this
  * component at all; it needs none, which also keeps it server-rendered and
