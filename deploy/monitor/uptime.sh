@@ -11,9 +11,9 @@ set -u
 fail=0
 
 for url in \
-  https://snapapp.gaiada.com \
+  https://snapapps.gaiada.com \
   https://snap-apps-api.gaiada.com/v1/ready \
-  https://snapapp.app.gaiada.com; do
+  https://app.snapapps.gaiada.com; do
   body=$(curl -fsS --max-time 15 "$url" 2>&1) || { echo "FAILED unreachable: $url"; fail=1; continue; }
   case "$url" in
     *"/v1/ready"*)
@@ -22,10 +22,14 @@ for url in \
 done
 
 # TLS expiry: refuse a certificate inside two weeks of dying (1209600 s).
-if ! openssl s_client -connect snapapp.gaiada.com:443 -servername snapapp.gaiada.com </dev/null 2>/dev/null \
-  | openssl x509 -checkend 1209600 >/dev/null 2>&1; then
-  echo "FAILED TLS certificate for snapapp.gaiada.com expires within 14 days"
-  fail=1
-fi
+# snapapp.gaiada.com (the old website name, the Android App Link host before 2026-11-27) no longer
+# resolves, so only the new host is checked. Its mail TXT records live on without a web host.
+for host in snapapps.gaiada.com; do
+  if ! openssl s_client -connect "$host:443" -servername "$host" </dev/null 2>/dev/null \
+    | openssl x509 -checkend 1209600 >/dev/null 2>&1; then
+    echo "FAILED TLS certificate for $host expires within 14 days"
+    fail=1
+  fi
+done
 
 exit $fail

@@ -52,13 +52,28 @@ export default function DeleteAccountPage() {
         </h2>
         <p className="body mt-4">
           Can&apos;t get into the app? Email{' '}
-          <a className="font-semibold text-[var(--s-blue-text)] underline" href={REQUEST_MAILTO}>
+          <a className="font-semibold text-[var(--s-brand-text)] underline" href={REQUEST_MAILTO}>
             {REQUEST_EMAIL}
           </a>{' '}
           from the address your account uses, with the subject &ldquo;Delete my SnapApps
           account&rdquo;. We reply to confirm it is you, then delete the account the same way the app
           does, and we handle emailed requests within 30 days. If you write from a different address,
           tell us the one on the account so we can check.
+        </p>
+      </section>
+
+      <section aria-labelledby="stop-god" className="mt-12">
+        <h2 id="stop-god" className="hd-3">
+          Or just stop sharing with GOD
+        </h2>
+        <p className="body mt-4">
+          If you accepted the GOD Group Privacy Notice and only want your data to stop being combined
+          with the group, you do not have to delete anything. In the app, go to{' '}
+          <strong>Settings</strong> and choose <strong>Stop combining my data with GOD</strong>. Or email{' '}
+          <a className="font-semibold text-[var(--s-brand-text)] underline" href={REQUEST_MAILTO}>
+            {REQUEST_EMAIL}
+          </a>{' '}
+          from the address your account uses and say so. Your account and its data stay as they are.
         </p>
       </section>
 

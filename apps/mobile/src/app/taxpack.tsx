@@ -136,7 +136,7 @@ export default function TaxPackScreen() {
                 <Label>Why the images are in it</Label>
                 <Body>{pack.retentionNote}</Body>
                 <Small>
-                  SnapApp keeps the original bytes exactly as captured — never cropped,
+                  SnapApps keeps the original bytes exactly as captured — never cropped,
                   re-encoded or &ldquo;enhanced&rdquo; — so the copy in this pack is the record,
                   not a picture of one.
                 </Small>
@@ -147,7 +147,7 @@ export default function TaxPackScreen() {
               <Card tone="accent">
                 <View style={{ gap: space.sm }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
-                    <Label style={{ color: p.accent }}>Pack ready</Label>
+                    <Label style={{ color: p.accentText }}>Pack ready</Label>
                     <Chip tone="accent">{mb(file.bytes)}</Chip>
                   </View>
                   <Body>

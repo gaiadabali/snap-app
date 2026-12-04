@@ -18,6 +18,13 @@ specifics (Indonesian, leads, agency pricing, WhatsApp).
 
 ---
 
+> **Recoloured 2026-11-27 (orange rebrand).** Snapper keeps its shape, rig and
+> expressions; its blue cushion, cyan rim and scan colours below are now the
+> orange palette in `apps/web/src/components/assistant/mascot/palette.ts`
+> (`BODY`: crown `#FF7A4D`, upper `#EA542D`, lower `#C43512`, under `#A42F10`;
+> scan and sparkles apricot `#FFB27A`). The posters in `public/assistant/` were
+> re-rendered from it. Hex values quoted below are the historical blue.
+
 ## 1. Who Snapper is
 
 - **Name:** Snapper. Someone who snaps photos; an echo of "Snap Apps"; and a
@@ -37,7 +44,7 @@ specifics (Indonesian, leads, agency pricing, WhatsApp).
 ## 2. Architecture
 
 ```
-browser (snapapp.gaiada.com)
+browser (snapapps.gaiada.com)
   └─ POST /api/assistant            Next route handler, same origin (apps/web)
        │  checks Origin / Sec-Fetch-Site, forwards client IP + shared secret
        └─ POST http://api:4000/v1/assistant/chat      Nest (apps/server)
@@ -110,7 +117,7 @@ CTAs: `app` → the Android download (/download); `start` → start free
   provider: { sort: 'latency', data_collection: 'deny', allow_fallbacks: true }`.
 - Timeouts: first token 7 s, total 25 s, retry delay 400 ms; retry on 429, 5xx,
   first-token timeout or an upstream error object; never after the first token.
-- Headers: `HTTP-Referer: https://snapapp.gaiada.com`, `X-Title: Snap Apps`.
+- Headers: `HTTP-Referer: https://snapapps.gaiada.com`, `X-Title: Snap Apps`.
 - **No `tools` parameter.** See §5.
 
 ## 5. Figures come from code, never from the model

@@ -2,6 +2,8 @@ import Link from 'next/link';
 
 import { BUSINESS_SURFACES_ENABLED } from '@/lib/features';
 import { ILLUSTRATIVE_NOTE, StoreButtons } from '@/design/site';
+import { SnapLockup } from '@/design/site/icons';
+import { GOD_BRANDS, otherBrandSites } from '@/lib/god-brands';
 
 const COLUMNS: Array<{ heading: string; links: Array<{ href: string; label: string }> }> = [
   {
@@ -38,12 +40,9 @@ const COLUMNS: Array<{ heading: string; links: Array<{ href: string; label: stri
     ],
   },
   {
+    // Names and URLs come from lib/god-brands.ts, pinned to god.gaiada.com's brands.json.
     heading: 'Same group',
-    links: [
-      { href: 'https://freetaxreturns.com.au', label: 'Free Tax Returns' },
-      { href: 'https://spambank.gaiada.com', label: 'SpamBank' },
-      { href: 'https://yourtal.gaiada.com', label: 'YourTal' },
-    ],
+    links: otherBrandSites().map((b) => ({ href: b.href, label: b.name })),
   },
   {
     heading: 'Legal',
@@ -61,12 +60,14 @@ export function SiteFooter() {
       <div className="shell pt-16 pb-10">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_1.9fr]">
           <div>
-            <Link href="/" className="inline-flex" aria-label="SnapApps, home">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/snapapps-lockup.svg" width={160} height={54} alt="SnapApps" className="h-[54px] w-[160px]" />
+            <Link href="/" className="inline-flex items-center" aria-label="SnapApps, home">
+              <SnapLockup height={52} />
             </Link>
             <p className="body mt-5 max-w-[36ch]">
               Receipts, bills and statements in one place, with your tax return in mind. Made in Australia.
+            </p>
+            <p className="mt-4 max-w-[34ch] text-[0.8125rem] text-[var(--s-ink-4)]">
+              SnapApps is part of {GOD_BRANDS.god.name} ({GOD_BRANDS.god.fullName}), with YourTal, Free Tax Returns and Spambank.
             </p>
             <StoreButtons className="mt-8" compact />
           </div>
@@ -96,11 +97,10 @@ export function SiteFooter() {
 
         <div className="mt-14 flex flex-col gap-3 border-t border-[var(--s-edge)] pt-8 text-[0.8125rem] text-[var(--s-ink-3)] sm:flex-row sm:items-center sm:justify-between">
           <span>
-            © {new Date().getFullYear()} SnapApps. Part of{' '}
-            <a href="https://god.gaiada.com" className="underline underline-offset-2 hover:text-[var(--s-ink)]">
-              Global Omni Data
+            © {new Date().getFullYear()} SnapApps.{' '}
+            <a href={GOD_BRANDS.god.url} className="font-medium underline underline-offset-2 hover:text-[var(--s-ink)]">
+              {GOD_BRANDS.god.label}
             </a>
-            .
           </span>
           <span>{ILLUSTRATIVE_NOTE} Not tax advice.</span>
         </div>

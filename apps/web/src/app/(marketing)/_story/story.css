@@ -1,7 +1,6 @@
-@import '@fontsource/audiowide/400.css';
-
 /**
  * SnapApps home: a receipt's journey. Every class is `sa-`.
+ * Audiowide comes from the root layout's bundled font (`--font-brand`), not a second copy.
  * Nothing is hidden at rest: no scroll reveal, no start state at zero opacity.
  * Grounds are fixed (paper, white, ink) so the page reads the same whatever
  * theme the header toggle is on. Spacing sits on a 4px grid.
@@ -12,7 +11,10 @@
 .sa-price,
 .sa-final {
   --sa-orange: #ea542d;
-  --sa-orange-text: #b8381a;
+  /* Official text orange (--s-brand-text): the fill orange fails as text on light grounds. */
+  --sa-orange-text: #b2300f;
+  /* Orange text on the ink ground: the fill orange is 4.3:1 there, this is 7.7:1. */
+  --sa-orange-on-ink: #ff8a66;
   --sa-tint: #fbe0d9;
   --sa-ink: #0f172a;
   --sa-char: #363636;
@@ -30,7 +32,7 @@
 }
 
 .sa-display {
-  font-family: 'Audiowide', var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-brand);
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.1;
@@ -104,7 +106,7 @@
 
 .sa-claimview { display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .sa-claim-total { display: flex; gap: 16px; align-items: baseline; margin: 0; background: var(--sa-ink); color: #fff; padding: 12px 20px; border-radius: 10px; font-size: 0.9375rem; }
-.sa-claim-total b { font-family: 'Audiowide', var(--font-geist), sans-serif; font-weight: 400; font-size: 1.5rem; color: var(--sa-orange); font-variant-numeric: tabular-nums; }
+.sa-claim-total b { font-family: var(--font-brand); font-weight: 400; font-size: 1.5rem; color: var(--sa-orange); font-variant-numeric: tabular-nums; }
 
 /* Steps */
 .sa-step { padding: 72px 0; }
@@ -112,8 +114,8 @@
 .sa-step--white { background: #fff; }
 .sa-step--night { background: var(--sa-ink); color: #fff; }
 .sa-step-grid { display: grid; gap: 40px; align-items: center; }
-.sa-n { font-family: 'Audiowide', sans-serif; color: var(--sa-orange-text); font-size: 1rem; margin: 0 0 12px; }
-.sa-step--night .sa-n { color: var(--sa-orange); }
+.sa-n { font-family: var(--font-brand); color: var(--sa-orange-text); font-size: 1rem; margin: 0 0 12px; }
+.sa-step--night .sa-n { color: var(--sa-orange-on-ink); }
 .sa-step-text .sa-display { font-size: clamp(1.875rem, 4vw, 2.75rem); margin: 0 0 20px; text-wrap: balance; }
 .sa-copy p { font-size: 1.0625rem; line-height: 1.65; margin: 0 0 16px; max-width: 52ch; color: var(--sa-char); }
 .sa-step--night .sa-copy p { color: #d3d6dd; }
@@ -169,7 +171,7 @@
 .sa-price-grid { display: grid; gap: 32px; align-items: center; }
 .sa-price .sa-btn--primary { background: var(--sa-ink); color: #fff; }
 .sa-price .sa-btn--primary:hover { background: #1e293b; }
-.sa-bignum { font-family: 'Audiowide', sans-serif; font-size: clamp(6rem, 18vw, 11rem); line-height: 1; margin: 0; display: flex; flex-direction: column; }
+.sa-bignum { font-family: var(--font-brand); font-size: clamp(6rem, 18vw, 11rem); line-height: 1; margin: 0; display: flex; flex-direction: column; }
 .sa-bignum small { font-family: var(--font-geist), sans-serif; font-size: 1.125rem; font-weight: 500; }
 
 .sa-final { background: var(--sa-paper); padding: 80px 0; }

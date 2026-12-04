@@ -26,7 +26,7 @@ export function YourtalMovePromptView({
     >
       <h2 className="text-[16px] font-bold">Sign in with YourTal to keep your account</h2>
       <p className="mt-1">
-        SnapApp now uses YourTal to sign in. Use the same email address as this account and everything stays yours:
+        SnapApps now uses YourTal to sign in. Use the same email address as this account and everything stays yours:
         your receipts, budgets and points. From then on you sign in with YourTal.
       </p>
       {mismatchEmail ? (
@@ -38,7 +38,7 @@ export function YourtalMovePromptView({
         {/* A plain <a>, never next/link: /auth/yourtal is a GET handler that redirects off-site. */}
         <a
           href="/auth/yourtal?returnTo=/app&move=1"
-          className="inline-flex items-center rounded-[var(--radius-sm)] bg-[var(--color-accent-strong)] px-4 py-2 text-[14px] font-semibold text-[var(--color-accent-ink)]"
+          className="inline-flex items-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-4 py-2 text-[14px] font-semibold text-[var(--color-accent-ink)]"
         >
           Sign in with YourTal
         </a>

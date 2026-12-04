@@ -5,7 +5,7 @@ import { cx } from '@/design/primitives/cx';
 
 import { Icon } from './icons';
 
-export { Icon, SnapMark } from './icons';
+export { Icon, SnapLockup, SnapMark } from './icons';
 export type { IconName } from './icons';
 
 /**
@@ -214,8 +214,10 @@ export function Btn({
 
 /**
  * The get-the-app pair: Android and iPhone, both linking to /download, where
- * the file, checksum and App Store link live. Never the stores' own badge
- * artwork (docs/WEB.md §7).
+ * the file, checksum and App Store link live. Both are plain links whose
+ * accessible name is their visible text: no `role="button"`, no overriding
+ * `aria-label` (axe label-content-name-mismatch, 2026-11-27). Never the
+ * stores' own badge artwork (docs/WEB.md §7).
  *
  * Takes no release data on purpose. Reading the manifest would make every
  * page that carries the pair dynamic; the live version, size and checksum
@@ -332,7 +334,7 @@ export function IconTile({
   className?: string;
 }) {
   const tones: Record<string, string> = {
-    blue: 'bg-[var(--s-blue-soft)] text-[var(--s-blue-text)]',
+    blue: 'bg-[var(--s-brand-soft)] text-[var(--s-brand-text)]',
     green: 'bg-[var(--s-green-soft)] text-[var(--s-green)]',
     red: 'bg-[var(--s-red-soft)] text-[var(--s-red)]',
     amber: 'bg-[var(--s-amber-soft)] text-[var(--s-amber)]',
@@ -356,7 +358,7 @@ export function TextLink({ href, children, className }: { href: string; children
     <Link
       href={href}
       className={cx(
-        'group inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold tracking-[-0.01em] text-[var(--s-blue-text)]',
+        'group inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold tracking-[-0.01em] text-[var(--s-brand-text)]',
         className,
       )}
     >

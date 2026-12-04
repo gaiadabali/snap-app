@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 import { cx } from '@/design/primitives/cx';
-import { Icon } from '@/design/site/icons';
+import { Icon, SnapLockup } from '@/design/site/icons';
 
 import { ThemeToggle } from './theme-toggle';
 
@@ -31,9 +31,8 @@ function isActive(pathname: string, href: string) {
 export function Wordmark({ className }: { className?: string }) {
   return (
     <Link href="/" aria-label="SnapApps, home" className={cx('flex items-center', className)}>
-      {/* Master lockup, never recoloured or rearranged. 124px is above the 120px minimum width. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/snapapps-lockup.svg" width={124} height={42} alt="SnapApps" className="h-[42px] w-[124px]" />
+      {/* Master lockup, never recoloured or rearranged; SnapLockup clamps to the guide minimum. */}
+      <SnapLockup height={41} />
     </Link>
   );
 }
@@ -138,7 +137,7 @@ export function SiteHeader() {
                   aria-current={isActive(pathname, item.href) ? 'page' : undefined}
                   className={cx(
                     'flex items-center justify-between border-b border-[var(--s-edge)] py-4 text-[1.6rem] font-[620] tracking-[-0.035em]',
-                    isActive(pathname, item.href) ? 'text-[var(--s-blue-text)]' : 'text-[var(--s-ink)]',
+                    isActive(pathname, item.href) ? 'text-[var(--s-brand-text)]' : 'text-[var(--s-ink)]',
                   )}
                 >
                   {item.label}

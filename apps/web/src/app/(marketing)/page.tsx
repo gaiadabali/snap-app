@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 
+import { HomePartOfGod } from './_home/part-of-god';
 import { assertNoPlaceholdersInProduction } from './_components/proof-data';
 import { HomeStory } from './_story/story';
 
@@ -20,6 +21,15 @@ export const metadata: Metadata = {
  */
 assertNoPlaceholdersInProduction();
 
+/**
+ * The receipt journey, then "Part of GOD" (founder request 2026-11-27): the
+ * group and its sister sites, below the main content and above the footer.
+ */
 export default function HomePage() {
-  return <HomeStory />;
+  return (
+    <>
+      <HomeStory />
+      <HomePartOfGod />
+    </>
+  );
 }

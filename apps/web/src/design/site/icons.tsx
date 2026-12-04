@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import type { SVGProps } from 'react';
 
 /**
@@ -17,6 +18,7 @@ const PATHS = {
   scan: 'M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M4 12h16',
   user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5',
   menu: 'M4 7h16M4 12h16M4 17h16',
+  grid: 'M4.5 4.5h4v4h-4zM10 4.5h4v4h-4zM15.5 4.5h4v4h-4zM4.5 10h4v4h-4zM10 10h4v4h-4zM15.5 10h4v4h-4zM4.5 15.5h4v4h-4zM10 15.5h4v4h-4zM15.5 15.5h4v4h-4z',
   receipt:
     'M6 3.5h12V21l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3L6 21zM9 8h6M9 11.5h6M9 15h3.5',
   chart: 'M4 20h16M7 20v-6M11.5 20V9M16 20v-9.5M20.5 20V6',
@@ -107,18 +109,35 @@ export function Icon({
 }
 
 /**
- * The SnapApps mark: the master artwork from the brand pack, served as a file
- * and never redrawn or recoloured (brand guidelines, logo rules).
+ * The official Snap Apps logo (owner's artwork, 2026-11-27): the shutter
+ * submark and the primary lockup, served from /public/brand. They are the
+ * owner's PNG traced to SVG, never redrawn, stretched, recoloured or given
+ * effects (brand guide p11); the white behind the shutter cut-outs is part of
+ * the file, so they read the same on light and dark grounds. The images are
+ * decorative here (`alt=""`): the link or heading that holds one carries the
+ * accessible name, "SnapApp".
+ *
+ * Guide minimums (p9): the lockup is never under 120px wide, the submark
+ * never under 24px. Both clamp.
  */
 export function SnapMark({ size = 32, className }: { size?: number; className?: string }) {
+  const s = Math.max(24, size);
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src="/brand/snapapps-mark.svg"
-      width={size}
-      height={size}
+    <Image src="/brand/snapapp-mark.svg" width={s} height={s} alt="" aria-hidden unoptimized className={className} />
+  );
+}
+
+/** The primary lockup: submark plus the SNAP APPS wordmark. */
+export function SnapLockup({ height = 41, className }: { height?: number; className?: string }) {
+  const h = Math.max(41, height);
+  return (
+    <Image
+      src="/brand/snapapp-lockup.svg"
+      width={Math.round((h * 1392) / 471)}
+      height={h}
       alt=""
       aria-hidden
+      unoptimized
       className={className}
     />
   );
