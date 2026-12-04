@@ -18,7 +18,7 @@ export function CopyableChecksum({ sha256 }: { sha256: string }) {
   if (!sha256) {
     return (
       <div className="dl-hash dl-hash-empty">
-        <code>Published with each build. There is no build to check yet.</code>
+        <code>Published with each build.</code>
       </div>
     );
   }

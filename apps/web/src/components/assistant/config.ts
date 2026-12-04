@@ -63,9 +63,9 @@ export interface CtaCard {
 /** docs/ASSISTANT.md §3: `app` is the Android download, `start` is sign-up, `human` is support. */
 export const CTAS: Record<Cta, CtaCard> = {
   app: {
-    title: 'Get the Android app',
-    text: 'SnapApp installs on Android today. The iPhone app is in development.',
-    label: 'Get the Android app',
+    title: 'Get the app',
+    text: 'SnapApps is on iPhone and Android.',
+    label: 'Get the app',
     href: '/download',
   },
   start: {

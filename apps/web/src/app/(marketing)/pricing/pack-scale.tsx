@@ -1,4 +1,4 @@
-import { Icon, Reveal, aud } from '@/design/site';
+import { Reveal, aud } from '@/design/site';
 
 import { CREDIT_PACKS, packGst } from './credit-packs';
 import { CENTS_PER_SCAN } from './figures';
@@ -63,24 +63,5 @@ export function PackScale() {
         );
       })}
     </Reveal>
-  );
-}
-
-/** Where the money question gets a straight answer, next to the packs. */
-export function BuyingNote() {
-  return (
-    <div className="card-mist mt-10 flex items-start gap-4 p-6 sm:p-7">
-      <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-[12px] bg-[var(--s-amber-soft)] text-[var(--s-amber)]">
-        <Icon name="alert" size={20} />
-      </span>
-      <div>
-        <h3 className="hd-4">Buying credits is not open yet</h3>
-        <p className="body mt-1.5 max-w-[62ch]">
-          The checkout is not connected to a payment processor, so there is nothing to pay with today. The free scans
-          work now, and the packs above are the prices that will apply. Which processor it will be has not been
-          decided.
-        </p>
-      </div>
-    </div>
   );
 }

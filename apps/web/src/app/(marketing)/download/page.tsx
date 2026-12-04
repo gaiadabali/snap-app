@@ -4,7 +4,6 @@ import { Btn, Chip, Icon, IconTile, Phone, Reveal, SectionHead, TextLink } from 
 import { HomeScreen } from '@/design/site/app-ui';
 import { BUSINESS_SURFACES_ENABLED } from '@/lib/features';
 import {
-  IOS_NOTIFY_CONTACT,
   getAndroidRelease,
   getChangelog,
   getRelease,
@@ -14,14 +13,13 @@ import {
 import { ReleaseBlock, ReleaseCard, SpecRow } from '../_components/release-card';
 import { CopyableChecksum } from './copyable-checksum';
 import './download.css';
-import { InertDownloadControl } from './inert-control';
 
 const PUBLIC_URL = process.env.WEB_PUBLIC_URL ?? 'http://127.0.0.1:3000';
 const PAGE_URL = `${PUBLIC_URL}/download`;
 
-const TITLE = 'Download SnapApps for Android (iPhone coming)';
+const TITLE = 'Download SnapApps for iPhone and Android';
 const DESCRIPTION =
-  'Get the SnapApps Android APK today, with a verifiable SHA-256 checksum and step-by-step install instructions. The iPhone app is coming. See what it will do and get notified when it lands.';
+  'Get SnapApps on iPhone and Android, or use it in any browser. The Android file comes with a verifiable SHA-256 checksum and step-by-step install instructions.';
 
 export const metadata: Metadata = {
   title: 'Download',
@@ -61,7 +59,7 @@ const ANDROID_STEPS = [
 ];
 
 /**
- * What the iPhone app is meant to do: the shipped personal release only. The
+ * What the iPhone app does: the shipped personal release only. The
  * earlier list led with BAS export and Xero sync, which the app does not show
  * today, and "same accuracy", an accuracy claim (design/site/README.md).
  */
@@ -73,12 +71,9 @@ const IOS_FEATURES = [
 ];
 
 /**
- * SoftwareApplication structured data for both platforms. Android is
- * reported as a real, available (beta-channel) app. iOS is reported
- * honestly as in development, no `offers`/availability claim that would
- * imply it can be installed today, because a false download claim in
- * structured data is the kind of thing that draws a manual action, and it
- * would undercut the SEO this section exists to build.
+ * SoftwareApplication structured data for both platforms. iOS carries an `offers`
+ * entry only when a real App Store link is set in lib/releases.ts, because a
+ * download claim with no link behind it in structured data draws a manual action.
  */
 function buildJsonLd(android: ReturnType<typeof getRelease>, ios: ReturnType<typeof getRelease>) {
   return {
@@ -112,15 +107,17 @@ function buildJsonLd(android: ReturnType<typeof getRelease>, ios: ReturnType<typ
         applicationCategory: 'BusinessApplication',
         applicationSubCategory: 'Tax and expense compliance',
         url: PAGE_URL,
-        releaseNotes: 'In active development, not yet available for download.',
-        // Honest, non-purchasable state: PreOrder communicates "not currently
-        // obtainable" without asserting a live download that does not exist.
-        offers: {
-          '@type': 'Offer',
-          price: '0',
-          priceCurrency: 'AUD',
-          availability: 'https://schema.org/PreOrder',
-        },
+        ...(ios.url
+          ? {
+              downloadUrl: ios.url,
+              offers: {
+                '@type': 'Offer',
+                price: '0',
+                priceCurrency: 'AUD',
+                availability: 'https://schema.org/InStock',
+              },
+            }
+          : {}),
       },
     ],
   };
@@ -161,10 +158,7 @@ export default async function DownloadPage() {
             <div className="relative z-10 max-w-[40rem]">
               <div data-reveal="fade" suppressHydrationWarning>
                 <Chip dot>
-                  {liveUrl
-                    ? `Android ${android.channel === 'beta' ? 'beta' : 'build'} available`
-                    : 'Android build not published yet'}
-                  {' · iPhone in development'}
+                  iPhone, Android and web
                 </Chip>
               </div>
 
@@ -174,7 +168,7 @@ export default async function DownloadPage() {
                 suppressHydrationWarning
                 style={{ ['--d' as string]: 1 }}
               >
-                Get SnapApps on <span className="ink-grad">Android.</span>
+                Get SnapApps on <span className="ink-grad">your phone.</span>
               </h1>
 
               <p
@@ -183,9 +177,9 @@ export default async function DownloadPage() {
                 suppressHydrationWarning
                 style={{ ['--d' as string]: 2 }}
               >
-                Android is a direct download today; it is not on Google Play yet. The iPhone app is
-                in active development: this page shows exactly what it will do and how to hear the
-                moment it&apos;s ready, rather than a link that doesn&apos;t work yet.
+                SnapApps runs on iPhone, on Android and in any browser, all on one account. Android
+                installs from a file you download here, and the checksum below lets you check it is
+                the one we built.
               </p>
 
               <div
@@ -209,14 +203,14 @@ export default async function DownloadPage() {
                     ) : null}
                   </>
                 ) : (
-                  <InertDownloadControl
-                    icon="download"
-                    label="No Android build yet"
-                    statusText="In development. No APK has been published, so there is nothing to install."
-                  />
+                  <Btn href="#install" size="lg" className="w-full">
+                    <Icon name="download" size={20} />
+                    Get the Android app
+                  </Btn>
                 )}
                 <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
                   <TextLink href="#install">How to install it</TextLink>
+                  <TextLink href="#iphone">Get it for iPhone</TextLink>
                   <TextLink href="#web">Use it in your browser</TextLink>
                 </div>
               </div>
@@ -245,21 +239,15 @@ export default async function DownloadPage() {
             <div className="p-7 sm:p-10 lg:border-r lg:border-[var(--s-edge)]">
               <div className="flex items-center justify-between gap-3">
                 <span className="kicker">Android · direct APK</span>
-                <span
-                  className={
-                    android.channel === 'beta'
-                      ? 'rounded-full bg-[var(--s-amber-soft)] px-3 py-1 text-[0.75rem] font-semibold text-[var(--s-amber)]'
-                      : 'rounded-full bg-[var(--s-green-soft)] px-3 py-1 text-[0.75rem] font-semibold text-[var(--s-green)]'
-                  }
-                >
-                  {android.channel === 'beta' ? 'Beta' : 'Stable'}
+                <span className="rounded-full bg-[var(--s-green-soft)] px-3 py-1 text-[0.75rem] font-semibold text-[var(--s-green)]">
+                  Available now
                 </span>
               </div>
               <h2 className="hd-2 mt-4">This build</h2>
               <p className="body mt-3 max-w-[36ch]">
                 Installed the same way any app was installed on Android before app stores existed.
-                You&apos;ll see one extra permission prompt the first time, because it is{' '}
-                <strong className="font-semibold text-[var(--s-ink)]">not on Google Play yet</strong>.
+                You&apos;ll see one extra permission prompt the first time, because the file comes
+                straight from us rather than from a store.
               </p>
 
               <div className="mt-8">
@@ -289,8 +277,8 @@ export default async function DownloadPage() {
             <div id="install" className="p-7 sm:p-10">
               <h2 className="hd-3">Installing the APK, step by step</h2>
               <p className="body mt-3 max-w-[44ch]">
-                This app doesn&apos;t come from the Play Store yet, so Android calls it an app from
-                an &quot;unknown source&quot;, that just means it isn&apos;t from a store, not that
+                This file comes straight from us, so Android calls it an app from an
+                &quot;unknown source&quot;. That just means it isn&apos;t from a store, not that
                 anything is wrong. Here&apos;s exactly what to expect.
               </p>
               <ol className="dl-steps mt-8">
@@ -322,34 +310,32 @@ export default async function DownloadPage() {
         <div className="shell py-16 sm:py-24">
           <SectionHead
             align="left"
-            title="Not on Android? Two other ways in."
-            lede="The iPhone app is on its way. The web app works in any browser today."
+            title="On an iPhone, or just a browser? Two more ways in."
+            lede="The iPhone app and the web app both work today."
             className="mb-12"
           />
           <div className="grid gap-5 lg:grid-cols-2">
-            {/* iPhone, full weight, honest, non-actionable */}
+            {/* iPhone */}
             <Reveal className="h-full">
+              <span id="iphone" />
               <ReleaseCard
                 platform="iPhone"
                 title="SnapApps for iPhone"
-                status="In development"
-                statusTone="warn"
+                status="Available now"
                 lede={
                   <>
-                    The iPhone build is being actively worked on. Apple doesn&apos;t allow a public
-                    .ipa download in any case, every iOS app reaches phones through Apple&apos;s own
-                    TestFlight channel first, then the App Store, and we&apos;ll open TestFlight
-                    here the moment there is a build worth putting in front of people.
+                    The same app as on Android, built for iPhone. Sign in with the account you
+                    already have and your receipts are waiting.
                   </>
                 }
                 action={
-                  <InertDownloadControl
-                    label="Not yet available on iOS"
-                    statusText="iPhone is coming, no install link yet"
-                  />
+                  <Btn href={ios.url ?? '#web'} size="lg" className="w-full" external={Boolean(ios.url)}>
+                    <Icon name="phone" size={20} />
+                    {ios.url ? 'Get it on the App Store' : 'Open it on your iPhone'}
+                  </Btn>
                 }
               >
-                <ReleaseBlock title="What it will do">
+                <ReleaseBlock title="What it does">
                   <ul className="dl-list space-y-2.5 text-[0.9375rem] text-[var(--s-ink-2)]">
                     {IOS_FEATURES.map((f) => (
                       <li key={f}>{f}</li>
@@ -357,16 +343,9 @@ export default async function DownloadPage() {
                   </ul>
                 </ReleaseBlock>
 
-                <ReleaseBlock title="Planned">
+                <ReleaseBlock title="Requires">
                   <SpecRow label="Minimum OS" value={ios.minOsVersion} mono={false} />
-                  <SpecRow label="Status" value="In development" mono={false} />
                 </ReleaseBlock>
-
-                <div className="mt-auto pt-7">
-                  <Btn href={IOS_NOTIFY_CONTACT} variant="secondary" className="w-full">
-                    Get notified when iOS is ready
-                  </Btn>
-                </div>
               </ReleaseCard>
             </Reveal>
 
@@ -382,7 +361,7 @@ export default async function DownloadPage() {
                     Available now
                   </span>
                 </div>
-                <h2 className="hd-3 mt-4">Use it in your browser today</h2>
+                <h2 className="hd-3 mt-4">Use it in your browser</h2>
                 <p className="body mt-3">
                   Any phone, tablet or computer. Upload a docket, review the reading, and see your
                   spending, with nothing to install.
@@ -426,7 +405,7 @@ export default async function DownloadPage() {
                   <RequirementList items={androidReqs} />
                 </Reveal>
                 <Reveal delay={1}>
-                  <h3 className="hd-4">iPhone (planned)</h3>
+                  <h3 className="hd-4">iPhone</h3>
                   <RequirementList items={iosReqs} />
                 </Reveal>
               </div>

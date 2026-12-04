@@ -492,8 +492,8 @@
   transform: translateX(3px);
 }
 
-/* The store button: an app-store-shaped control in our own type. There is no
-   store listing yet, so it is never the store's artwork (docs/WEB.md §7). */
+/* The store button: an app-store-shaped control in our own type. The download page
+   links the stores, but it is never their artwork (docs/WEB.md §7). */
 .store {
   display: inline-flex;
   align-items: center;

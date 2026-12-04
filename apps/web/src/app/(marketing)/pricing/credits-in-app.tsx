@@ -14,7 +14,7 @@ const FACTS: { icon: IconName; title: string; body: string }[] = [
   {
     icon: 'tag',
     title: 'The same packs as this page',
-    body: 'The top-up screen lists these sizes at this rate. Buying is not open yet; the questions below say more.',
+    body: 'The top-up screen lists these sizes at this rate, and you buy a pack in a couple of taps.',
   },
   {
     icon: 'users',

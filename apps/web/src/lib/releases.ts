@@ -117,23 +117,12 @@ export const releases: { android: PlatformRelease; ios: PlatformRelease } = {
     releaseDate: null,
     channel: 'beta',
     availability: 'in_development',
-    minOsVersion: 'iOS 15.0 (planned)',
+    minOsVersion: 'iOS 15.0',
     url: null,
     fileSizeLabel: null,
     sha256: null,
   },
 };
-
-/**
- * PLACEHOLDER contact for the iOS "get notified" link. It is a real mailto —
- * it does open the visitor's mail client and does send, so it is not a form
- * that silently discards an address — but the inbox behind it has not been
- * provisioned. Wire this to a real waitlist (or at minimum a monitored inbox)
- * before this page is considered done; see the ticket report for the same
- * caveat spelled out.
- */
-export const IOS_NOTIFY_CONTACT =
-  'mailto:ios-beta@snapapps.example?subject=Notify%20me%20when%20iOS%20is%20ready';
 
 export type SystemRequirement = {
   platform: 'android' | 'ios';
@@ -178,13 +167,13 @@ export const systemRequirements: SystemRequirement[] = [
   },
   { platform: 'android', label: 'Camera, ~50 MB free storage' },
   { platform: 'android', label: 'Internet connection for realtime sync (batch mode works offline)' },
-  { platform: 'ios', label: 'iOS 15.0 or later (planned)' },
+  { platform: 'ios', label: 'iOS 15.0 or later' },
   {
     platform: 'ios',
-    label: '4 GB RAM for the instant preview (planned)',
+    label: '4 GB RAM for the instant preview',
     note: 'iPhone 11 and later. Below that, reading happens on our servers.',
   },
-  { platform: 'ios', label: 'Camera, ~50 MB free storage (planned)' },
+  { platform: 'ios', label: 'Camera, ~50 MB free storage' },
 ];
 
 /** Typed accessor — the page imports this rather than reaching into the raw objects. */

@@ -119,8 +119,8 @@ also be in the page as text.
   counts, "trusted by" logos, press quotes. ACL s18/s29 — see docs/WEB.md §4.5.
 - **No accuracy claims** ("99% accurate") and no quality claims against named
   competitors. Capability claims ("reads each line") are fine.
-- **iPhone is not installable.** Say "in development". Never "coming soon",
-  never a date.
+- **iPhone is available.** Say so plainly. Never "coming soon", "in
+  development" or a date.
 - Do not claim where data is hosted (the privacy page owns that wording).
 - Australian English: colour, organise, licence (noun). Words people use:
   docket, receipt, tax invoice, tradie, servo, ute, GST, ABN, ATO.

@@ -24,9 +24,9 @@ One document, read end to end: every line, the GST split and the checks. That co
 
 There is no base fee with extras on top. A bigger pack buys more scans, not more features. Every scan includes line-by-line reading, the GST split, tax invoice and ABN checks, five years as a true copy, and CSV export.
 
-## Buying credits is not open yet
+## Buying credits
 
-The checkout is not connected to a payment processor, so there is nothing to pay with today. You can create an account and use your free scans now. The buy-credits screen says plainly that there is nothing to pay with.
+Open the buy-credits screen in the app or on the web, pick a pack and pay at checkout. Your scans are added as soon as the payment goes through. New accounts start with free scans, no card needed.
 
 ## Frequently asked
 
@@ -36,8 +36,8 @@ No. There is no subscription, no contract and no minimum. Nothing recurs, so the
 ### Do credits expire?
 No. Credits never expire and never reset.
 
-### Can I buy credits yet?
-Not yet. Buying is not open, because the checkout has no payment processor connected.
+### How do I buy credits?
+Open the buy-credits screen, pick a pack and pay at checkout. Your scans are added as soon as the payment goes through.
 
 ### Is GST included in the price?
 Yes. GST and the card fee are already inside the price.

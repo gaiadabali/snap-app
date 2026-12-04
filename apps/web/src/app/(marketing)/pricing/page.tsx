@@ -8,7 +8,7 @@ import { CreditsInApp } from './credits-in-app';
 import { Estimator } from './estimator';
 import { CENTS_PER_SCAN } from './figures';
 import { Includes } from './includes';
-import { BuyingNote, PackScale } from './pack-scale';
+import { PackScale } from './pack-scale';
 import { PriceStage } from './price-stage';
 import { PricingFaq } from './pricing-faq';
 import './pricing.css';
@@ -124,9 +124,6 @@ export default function PricingPage() {
               added at the last step. Prices follow what a scan costs to run, so they move when that does; the questions
               below show the arithmetic.
             </p>
-          </Reveal>
-          <Reveal>
-            <BuyingNote />
           </Reveal>
         </div>
       </section>

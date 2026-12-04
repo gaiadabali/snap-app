@@ -56,7 +56,7 @@ describe('FACTS', () => {
   it('puts the support address, platforms and prices in the prompt', () => {
     const block = factsBlock(factsFromPacks(PACK_ROWS));
     expect(block).toContain(SUPPORT_EMAIL);
-    expect(block).toContain('iPhone app is in development');
+    expect(block).toContain('iPhone and Android apps are both available');
     expect(block).toContain('100 scans for $10.00');
     expect(block).toContain('10 free scans');
   });

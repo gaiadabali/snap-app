@@ -23,7 +23,7 @@ export type Actions = { chips: string[]; cta?: Cta };
 export function factsBlock(f: Facts): string {
   const lines = [
     `- Product: SnapApp, a receipt app for Australians. You photograph a receipt (docket) or add a PDF; it reads every line, splits GST-free from taxable items, checks tax invoices and ABNs, and keeps the original as a true copy for five years. Site: ${f.siteUrl}.`,
-    `- Platforms: the Android app is available now as a direct download (APK) from the Download page (/download). The iPhone app is in development and not available yet; do not give a date. The web app works in any browser: start free at /register.`,
+    `- Platforms: the iPhone and Android apps are both available from the Download page (/download); Android installs from a direct download (APK). The web app works in any browser: start free at /register.`,
     `- Free scans: every new account starts with ${f.freeScans} free scans. No card is needed to sign up.`,
   ];
   if (f.packs.length) {

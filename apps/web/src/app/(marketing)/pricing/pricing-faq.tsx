@@ -38,7 +38,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'How do I pay?',
-    a: `Not yet: the checkout is not connected to a payment processor. You can create an account and use the ${FREE_SCANS_AT_SIGNUP} free scans now. The buy-credits screen says plainly that there is nothing to pay with, rather than sending you to a form that goes nowhere. Which processor it will be has not been decided.`,
+    a: `Open the buy-credits screen in the app or on the web, pick a pack and pay at checkout. Your scans are added as soon as the payment goes through. You start with ${FREE_SCANS_AT_SIGNUP} free scans, no card needed.`,
   },
 ];
 

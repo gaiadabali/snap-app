@@ -153,8 +153,8 @@ const ALL_CATEGORIES: SupportCategory[] = [
         a: 'No. Credits never expire and never reset, and there is no subscription, you buy a pack when you want more.',
       },
       {
-        q: 'Can I buy credits yet?',
-        a: 'Not yet. The checkout is not connected to a payment processor, so there is nothing to pay with today. The prices on the pricing page are the ones that will apply.',
+        q: 'How do I buy credits?',
+        a: 'Open the buy-credits screen, pick a pack and pay at checkout. The prices are the ones on the pricing page, and your scans are added as soon as the payment goes through.',
       },
       {
         q: 'I’m on a Practice plan, who do I contact about billing?',

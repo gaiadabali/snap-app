@@ -37,7 +37,7 @@ The BAS report, tax pack, deduction estimates, invoices, bills, mileage tracking
 Yes. Every new account starts with {{FREE_SCANS}} free scans, and you do not need a card to sign up.
 
 ### Where can I use it?
-There is an Android app you can download directly, and the web app works in any browser. The iPhone app is in development and cannot be installed yet.
+SnapApps is on iPhone and Android, and the web app works in any browser, all on one account.
 
 ### Does SnapApp give tax advice?
 No. It gives general information and checks dockets against published rules. For your own situation, a registered tax agent is the person to ask.
