@@ -12,13 +12,10 @@ import { experimentalFeaturesEnabled } from '../config';
  */
 const SRC = path.resolve(import.meta.dirname, '..');
 
-const GUARDED_SCREENS = [
-  'app/alerts.tsx',
-  'app/fingerprint.tsx',
-];
+const GUARDED_SCREENS = ['app/fingerprint.tsx'];
 
 /** Quotes or backticks DIRECTLY around the route, so `/v1/alerts` never matches. */
-const ROUTE_LITERAL = /(['"`])(\/alerts|\/fingerprint)\1/;
+const ROUTE_LITERAL = /(['"`])(\/fingerprint)\1/;
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -49,7 +46,7 @@ describe('experimental surfaces are gated', () => {
 
   it('the route matcher ignores API paths', () => {
     expect(ROUTE_LITERAL.test("api('/v1/alerts')")).toBe(false);
-    expect(ROUTE_LITERAL.test("router.push('/alerts')")).toBe(true);
+    expect(ROUTE_LITERAL.test("router.push('/alerts')")).toBe(false);
     expect(ROUTE_LITERAL.test('router.push(`/fingerprint`)')).toBe(true);
   });
 

@@ -1,4 +1,4 @@
-import { Redirect, useFocusEffect, useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { Text } from '@/theme/text';
@@ -7,7 +7,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { api, type AlertItem, type AlertKind } from '@/api';
 import { Icon, type IconName } from '@/components/Icon';
 import { Body, Card, Divider, Screen, ScreenHeader, SectionHeader, Small } from '@/components/ui';
-import { EXPERIMENTAL_FEATURES_ENABLED } from '@/config';
 import { radius, space, type, usePalette } from '@/theme';
 
 /**
@@ -24,7 +23,22 @@ const ICONS: Record<AlertKind, IconName> = {
   credits: 'wallet',
   recurring: 'repeat',
   system: 'info',
+  price: 'chart',
+  duplicate: 'copy',
+  unusual: 'search',
 };
+
+/**
+ * The server sends web paths (`/app/documents/<id>`); the phone's routes differ.
+ * Anything it does not recognise is not tappable rather than a dead end.
+ */
+export function mobileHref(href: string | null): string | null {
+  if (!href) return null;
+  const doc = /^\/app\/documents\/([^/?#]+)/.exec(href);
+  if (doc) return `/document/${doc[1]}`;
+  const known: Record<string, string> = { '/app/analytics': '/analytics', '/app/connections': '/connections' };
+  return known[href] ?? null;
+}
 
 export default function AlertsScreen() {
   const p = usePalette();
@@ -34,8 +48,6 @@ export default function AlertsScreen() {
 
   useFocusEffect(
     useCallback(() => {
-      // The screen redirects below; don't read or mark the stub on the way.
-      if (!EXPERIMENTAL_FEATURES_ENABLED) return undefined;
       let live = true;
       void api()
         .listAlerts()
@@ -51,11 +63,6 @@ export default function AlertsScreen() {
       };
     }, []),
   );
-
-  // A route still navigable by URL is not hidden, only unadvertised. The alert
-  // feed is an in-process Map on the server, so alerts read here would come
-  // back after a restart.
-  if (!EXPERIMENTAL_FEATURES_ENABLED) return <Redirect href="/" />;
 
   const groups = groupByAge(alerts ?? []);
 
@@ -76,7 +83,7 @@ export default function AlertsScreen() {
             <Icon name="bell" size={28} color={p.inkMuted} />
             <Body strong>Nothing to report</Body>
             <Small style={{ textAlign: 'center' }}>
-              Budget warnings and receipts needing a look will appear here.
+              Price rises, subscriptions, repeat charges and unusual receipts will appear here.
             </Small>
           </Card>
         ) : null}
@@ -93,8 +100,11 @@ export default function AlertsScreen() {
                   <Pressable
                     accessibilityRole="button"
                     accessibilityLabel={`${unread ? 'Unread. ' : ''}${a.title}. ${a.body}`}
-                    disabled={!a.href}
-                    onPress={() => a.href && router.push(a.href as never)}
+                    disabled={!mobileHref(a.href)}
+                    onPress={() => {
+                      const to = mobileHref(a.href);
+                      if (to) router.push(to as never);
+                    }}
                     style={({ pressed }) => ({
                       flexDirection: 'row',
                       alignItems: 'flex-start',
@@ -134,7 +144,7 @@ export default function AlertsScreen() {
                       <Small>{a.body}</Small>
                       <Small style={{ color: p.inkFaint }}>{ago(a.createdAt)}</Small>
                     </View>
-                    {a.href ? <Icon name="chevronRight" size={17} color={p.inkFaint} /> : null}
+                    {mobileHref(a.href) ? <Icon name="chevronRight" size={17} color={p.inkFaint} /> : null}
                   </Pressable>
                   </View>
                 );

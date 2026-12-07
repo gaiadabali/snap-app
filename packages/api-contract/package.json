@@ -13,7 +13,9 @@
     "./deduction-bundle": "./src/deduction-bundle.ts",
     "./ftr-send": "./src/ftr-send.ts",
     "./work-expense": "./src/work-expense.ts",
-    "./receipt-split": "./src/receipt-split.ts"
+    "./receipt-split": "./src/receipt-split.ts",
+    "./anomaly": "./src/anomaly.ts",
+    "./deductible": "./src/deductible.ts"
   },
   "types": "./src/index.ts",
   "sideEffects": false,

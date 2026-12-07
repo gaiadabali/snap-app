@@ -16,12 +16,15 @@ import type {
   CreditBalance,
   CreditPack,
   CreditPurchase,
+  PaymentMode,
+  PurchaseReceipt,
   StartCreditPurchaseRequest,
 } from '@snap/api-contract';
 import { IsString } from 'class-validator';
 
 import { config, isManualCreditFulfilmentEnabled } from '../config.js';
 import { paymentProvider } from './payment-provider.js';
+import { paymentMode, purchaseReceipt } from './purchase-receipt.js';
 import {
   CurrentUser,
   MembershipGuard,
@@ -142,6 +145,32 @@ export class CreditsController {
   ): Promise<CreditPurchase[]> {
     const rows = await listCreditPurchases(user.userId, tenantId);
     return rows.map(toPurchase);
+  }
+
+  @Get('credits/payment-mode')
+  @ApiOperation({
+    summary: 'How payments are taken on this server: real, simulated (demo host) or absent',
+    description:
+      'Lets every checkout screen say plainly when the payment is a simulation. A simulator is refused on a production host (integrations/simulation.ts), where this reads absent.',
+  })
+  paymentMode(): PaymentMode {
+    return paymentMode();
+  }
+
+  @Get('credits/purchases/:id/receipt')
+  @ApiOperation({ summary: 'The receipt for a paid purchase' })
+  async receipt(
+    @CurrentUser() user: AuthUser,
+    @WorkspaceId() tenantId: string,
+    @Param('id') id: string,
+  ): Promise<PurchaseReceipt> {
+    const rows = await listCreditPurchases(user.userId, tenantId);
+    const row = rows.find((r) => r.id === id);
+    if (!row) throw new NotFoundException('No such purchase.');
+    if (row.status !== 'paid') {
+      throw new ConflictException('There is no receipt until the purchase is paid.');
+    }
+    return purchaseReceipt(toPurchase(row), paymentMode().mode);
   }
 
   @Post('credits/purchases')

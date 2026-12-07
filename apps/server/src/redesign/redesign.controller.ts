@@ -11,7 +11,6 @@ import {
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import type {
-  AlertItem,
   NotificationPrefs,
   PrivacySettings,
   UsageKind,
@@ -61,7 +60,6 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /* ── In-process state, keyed by user ──────────────────────────────────────── */
 
-const alertsRead = new Map<string, string>();
 const notificationPrefs = new Map<string, NotificationPrefs>();
 const privacySettings = new Map<string, PrivacySettings>();
 
@@ -168,32 +166,7 @@ export class UsageController {
   }
 }
 
-/* ── Alerts ───────────────────────────────────────────────────────────────── */
-
-@ApiTags('alerts')
-@Controller('v1/alerts')
-@UseGuards(SessionGuard)
-export class AlertsController {
-  /**
-   * ⚠ Returns nothing, always.
-   *
-   * Real alerts are derived state — a budget crossing a threshold, a capture
-   * coming back low-confidence, credits running down — and deriving them needs
-   * a job that watches those events. Until it exists this answers honestly
-   * with an empty feed rather than sample rows a user would try to act on.
-   */
-  @Get()
-  @ApiOperation({ summary: 'Your alert feed (STUB — returns empty)' })
-  list(): AlertItem[] {
-    return [];
-  }
-
-  @Post('read')
-  @ApiOperation({ summary: 'Mark everything read (STUB)' })
-  markRead(@CurrentUser() user: AuthUser): void {
-    alertsRead.set(user.userId, new Date().toISOString());
-  }
-}
+/* Alerts moved to ../alerts/alerts.controller.ts: real, derived from the user's own receipts. */
 
 /* ── Per-user preferences ─────────────────────────────────────────────────── */
 

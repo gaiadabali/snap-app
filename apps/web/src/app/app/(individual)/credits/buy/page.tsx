@@ -2,7 +2,8 @@ import { redirect } from 'next/navigation';
 import Link from 'next/link';
 
 import { ArticleHero, Empty } from '@/design/primitives';
-import { getCreditBalance, listCreditPacks } from '@/lib/panels/data';
+import { FREE_TIER_SENTENCE } from '@/lib/free-tier';
+import { getCreditBalance, getPaymentMode, listCreditPacks } from '@/lib/panels/data';
 import { loadWorkspace } from '@/lib/panels/workspace';
 
 import { BuyCreditsClient } from './BuyCreditsClient';
@@ -25,9 +26,10 @@ export default async function BuyCreditsPage() {
   if (workspace?.teenSpace === 'teen') redirect('/app');
   if (!workspace) return <Empty title="No personal workspace yet" />;
 
-  const [packs, balance] = await Promise.all([
+  const [packs, balance, mode] = await Promise.all([
     listCreditPacks(workspace.id),
     getCreditBalance(workspace.id),
+    getPaymentMode(workspace.id).catch(() => null),
   ]);
 
   if (packs.length === 0) {
@@ -48,6 +50,12 @@ export default async function BuyCreditsPage() {
         title="Buy credits"
         meta="One scan costs one credit · credits never expire"
       />
+      <p className="max-w-[60ch] text-[14px] leading-relaxed text-[var(--color-ink)]">{FREE_TIER_SENTENCE}</p>
+      {mode?.mode === 'simulated' ? (
+        <div role="status" className="rounded-[var(--radius-md)] border border-[var(--color-warn)] bg-[var(--color-warn-soft)] p-4 text-[13px] leading-relaxed text-[var(--color-ink)]">
+          <strong>Demo payments.</strong> {mode.label} Credits you buy here are real credits on this demo account only.
+        </div>
+      ) : null}
       <BuyCreditsClient
         workspaceId={workspace.id}
         packs={packs}

@@ -34,3 +34,9 @@ Yes. Search by merchant, category or amount.
 
 ### Does SnapApps find my subscriptions?
 It finds recurring payments and standing bills in your receipts and lists them as recurring.
+
+### Does SnapApps warn me about odd charges?
+It shows alerts for items that cost more than last time, subscriptions it found, charges that repeat and receipts that stand out, and a "check this" note on a receipt whose totals do not add up, whose GST does not match, or that looks like a duplicate. These are checks on your own receipts and statements, worked out when you open the page. They point at things worth a look. They do not say anything is fraud, and you decide.
+
+### Does SnapApps show which lines are deductible?
+On a receipt, lines in a category that feeds a work deduction are highlighted and the rest are faded, with the Free Tax Returns link beside it. It follows the categories you or the supplier memory chose. It is not tax advice, so check what you can claim with a registered tax agent or the ATO.

@@ -4,9 +4,9 @@ url: /pricing
 kind: pricing
 ---
 
-## Pay for scans, not subscriptions
+## Free to use, and no subscription
 
-A new account starts with {{FREE_SCANS}} free scans. After those, a scan costs one credit, and each credit is {{PRICE_PER_SCAN}}. GST and card fees are already in that rate, so nothing is added at the end. Nothing renews.
+SnapApps is free to use. A new account starts with {{FREE_SCANS}} free scans, no card. If you scan more, a scan costs one credit, and each credit is {{PRICE_PER_SCAN}}. GST and card fees are already in that rate, so nothing is added at the end. Nothing renews.
 
 ## Credit packs
 

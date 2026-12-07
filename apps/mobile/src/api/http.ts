@@ -1445,11 +1445,11 @@ export class HttpApi implements SnapApi {
   }
 
   listAlerts(): Promise<AlertItem[]> {
-    return this.get<AlertItem[]>('/v1/alerts', null);
+    return this.get<AlertItem[]>('/v1/alerts');
   }
 
   markAlertsRead(): Promise<void> {
-    return this.request<void>('POST', '/v1/alerts/read', { workspaceId: null });
+    return this.request<void>('POST', '/v1/alerts/read');
   }
 
   getNotificationPrefs(): Promise<NotificationPrefs> {

@@ -64,13 +64,13 @@ export default function PricingPage() {
           <div className="grid items-center gap-x-16 gap-y-14 lg:grid-cols-[1fr_0.92fr]">
             <div className="max-w-[40rem]">
               <Reveal as="h1" variant="blur" className="hd-1">
-                Pay for scans, not subscriptions.
+                Free to use. Pay only if you scan more.
               </Reveal>
               <Reveal delay={2}>
                 <p className="lede mt-7 max-w-[34rem]">
-                  A new account starts with {FREE_SCANS_AT_SIGNUP} free scans. After those, a scan costs one credit,
-                  and a credit is {CENTS_PER_SCAN} cents. GST and card fees are already in that, credits never expire
-                  and nothing renews.
+                  SnapApps is free to use. A new account starts with {FREE_SCANS_AT_SIGNUP} free scans, no card.
+                  If you scan more, a scan costs one credit, and a credit is {CENTS_PER_SCAN} cents. GST and card
+                  fees are already in that, credits never expire and nothing renews.
                 </p>
               </Reveal>
               <Reveal delay={3}>
@@ -82,7 +82,7 @@ export default function PricingPage() {
                     Work out my month
                   </Btn>
                 </div>
-                <Assurances className="mt-8" items={['No card to start', 'No subscription', 'Credits never expire']} />
+                <Assurances className="mt-8" items={['Free to use', 'No card to start', 'No subscription', 'Credits never expire']} />
               </Reveal>
             </div>
 

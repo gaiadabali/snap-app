@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState, useTransition } from 'react';
 import type { CheckoutSession, CreditPack, CreditPurchase, PlanUsage, CreditBalance } from '@snap/api-contract';
 
@@ -112,6 +113,7 @@ export function CreditsClient({
                   <Th align="right">Credits</Th>
                   <Th align="right">Price</Th>
                   <Th>Status</Th>
+                  <Th>Receipt</Th>
                 </Thead>
                 <tbody>
                   {purchases.map((p) => (
@@ -124,6 +126,15 @@ export function CreditsClient({
                       </Td>
                       <Td>
                         <Badge tone={STATUS_TONE[p.status]}>{p.status}</Badge>
+                      </Td>
+                      <Td>
+                        {p.status === 'paid' ? (
+                          <Link href={`/app/credits/receipt/${p.id}`} className="text-[13px] font-medium text-[var(--color-accent-strong)] hover:underline">
+                            View receipt
+                          </Link>
+                        ) : (
+                          '-'
+                        )}
                       </Td>
                     </Tr>
                   ))}
