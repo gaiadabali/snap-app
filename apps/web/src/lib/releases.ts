@@ -30,6 +30,7 @@
  */
 
 import { config } from './config';
+import { storeLinks } from './store-links';
 
 export type ReleaseChannel = 'beta' | 'stable';
 
@@ -116,9 +117,10 @@ export const releases: { android: PlatformRelease; ios: PlatformRelease } = {
     buildNumber: null,
     releaseDate: null,
     channel: 'beta',
-    availability: 'in_development',
+    // A listing, if one is configured (lib/store-links.ts): never invented.
+    availability: storeLinks().ios ? 'available' : 'in_development',
     minOsVersion: 'iOS 15.0',
-    url: null,
+    url: storeLinks().ios,
     fileSizeLabel: null,
     sha256: null,
   },

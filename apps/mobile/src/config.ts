@@ -40,9 +40,8 @@ export const BUSINESS_FEATURES_ENABLED = false;
  * in any build. Unlike `BUSINESS_FEATURES_ENABLED`, these screens are ones the
  * SERVER CANNOT HONOUR yet, not merely ones the release does not target:
  * `app/fingerprint.tsx` records a preference that locks nothing, and the
- * alerts screen reads `v1/alerts`, which the server serves from in-process
- * Maps (`apps/server/src/redesign/redesign.controller.ts`), gone at the next
- * restart. (The saved-cards wallet that was here is removed: group task 7.5.d.)
+ * alerts feed is no longer one of them: `v1/alerts` is derived from the
+ * person's own receipts (`apps/server/src/alerts`). (The saved-cards wallet that was here is removed: group task 7.5.d.)
  *
  * Each surface is hidden twice: its entry point is removed (the home bell,
  * the privacy "fingerprint" row) and the screen

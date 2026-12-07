@@ -23,8 +23,8 @@ import {
   TaxRulesCatalogueController,
   TaxRulesController,
 } from './taxrules/taxrules.controller.js';
+import { AlertsController, DeductibleController, FlagsController } from './alerts/alerts.controller.js';
 import {
-  AlertsController,
   AuthCodesController,
   MePreferencesController,
   UsageController,
@@ -148,6 +148,8 @@ export class HealthController {
        routes deliberately refuse rather than pretend. */
     UsageController,
     AlertsController,
+    FlagsController,
+    DeductibleController,
     MePreferencesController,
     AuthCodesController,
   ],

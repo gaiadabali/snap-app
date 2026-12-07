@@ -26,6 +26,7 @@ export const INDIVIDUAL_NAV: NavItem[] = [
   { href: '/app/documents', label: 'Documents' },
   { href: '/app/categories', label: 'Categories & budgets' },
   { href: '/app/analytics', label: 'Analytics' },
+  { href: '/app/alerts', label: 'Alerts & checks' },
   { href: '/app/mileage', label: 'Mileage' },
   { href: '/app/goals', label: 'Goals' },
   { href: '/app/plan', label: 'Plan & usage' },

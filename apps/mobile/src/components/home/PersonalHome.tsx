@@ -10,7 +10,6 @@ import { TeenNotice, ViewOnlyNotice } from '@/components/FamilyPanel';
 import { useWorkspace } from '@/workspace';
 import { CategoryRing, RingLegend } from '@/components/charts';
 import { Icon } from '@/components/Icon';
-import { EXPERIMENTAL_FEATURES_ENABLED } from '@/config';
 import { GradientHero, HeroBody, HeroLabel, Raised } from '@/components/rich';
 import { Card, Chip, Divider, Figure, Screen, SectionHeader, Small } from '@/components/ui';
 import { UpdateNotice } from '@/components/UpdateNotice';
@@ -78,13 +77,11 @@ export default function PersonalHome() {
     void api().getCreditBalance().then((b) => setCredits(b.creditsRemaining)).catch(() => {});
     void api().getYourtalLink().then(setYourtal).catch(() => {});
     void api().getFamily().then((f) => setAsTeen(f.asTeen)).catch(() => {});
-    // Only the bell uses this count, and the bell is hidden with the flag.
-    if (EXPERIMENTAL_FEATURES_ENABLED) {
-      void api()
-        .listAlerts()
-        .then((a) => setUnread(a.filter((x) => x.readAt === null).length))
-        .catch(() => {});
-    }
+    // Only the bell uses this count.
+    void api()
+      .listAlerts()
+      .then((a) => setUnread(a.filter((x) => x.readAt === null).length))
+      .catch(() => {});
   }, []);
 
   useFocusEffect(
@@ -183,10 +180,7 @@ export default function PersonalHome() {
             <Icon name={scheme === 'dark' ? 'sun' : 'moon'} size={21} color={p.inkStrong} />
           </Pressable>
 
-          {/* The alerts feed is stub-backed on the server, so the bell is only
-              mounted when the experimental flag is on. */}
-          {EXPERIMENTAL_FEATURES_ENABLED ? (
-            <Pressable
+          <Pressable
               accessibilityRole="button"
               accessibilityLabel={unread > 0 ? `Notifications, ${unread} unread` : 'Notifications'}
               onPress={() => router.push('/alerts')}
@@ -215,7 +209,6 @@ export default function PersonalHome() {
                 />
               ) : null}
             </Pressable>
-          ) : null}
         </View>
 
         {teen ? (

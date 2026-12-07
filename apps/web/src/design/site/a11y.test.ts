@@ -102,6 +102,8 @@ describe('iPhone entry in the get-the-app pair', () => {
     expect(block).not.toMatch(/aria-label/);
     expect(block).not.toMatch(/tabIndex/);
     expect(block).toContain('Get it for iPhone');
-    expect(block).toMatch(/<Link href="\/download#iphone" className="store">/);
+    // The fallback (no store listing configured) is a plain link to /download#iphone.
+    expect(block).toMatch(/<Link href=\{IOS_FALLBACK_HREF\} className="store">/);
+    expect(block).toMatch(/rel="noopener noreferrer"/);
   });
 });

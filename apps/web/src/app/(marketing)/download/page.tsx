@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { Btn, Chip, Icon, IconTile, Phone, Reveal, SectionHead, TextLink } from '@/design/site';
 import { HomeScreen } from '@/design/site/app-ui';
 import { BUSINESS_SURFACES_ENABLED } from '@/lib/features';
+import { storeLinks } from '@/lib/store-links';
 import {
   getAndroidRelease,
   getChangelog,
@@ -130,6 +131,7 @@ export const dynamic = 'force-dynamic';
 export default async function DownloadPage() {
   const android = await getAndroidRelease();
   const ios = getRelease('ios');
+  const play = storeLinks().play;
   const changelog = await getChangelog({ showBusiness: BUSINESS_SURFACES_ENABLED });
   const androidReqs = getSystemRequirements('android');
   const iosReqs = getSystemRequirements('ios');
@@ -188,6 +190,12 @@ export default async function DownloadPage() {
                 suppressHydrationWarning
                 style={{ ['--d' as string]: 3 }}
               >
+                {play ? (
+                  <Btn href={play} size="lg" className="mb-3 w-full" external>
+                    <Icon name="download" size={20} />
+                    Get it on Google Play
+                  </Btn>
+                ) : null}
                 {liveUrl ? (
                   <>
                     <Btn href={liveUrl} size="lg" className="w-full" external>

@@ -1732,6 +1732,37 @@ export interface CreditPurchase {
 }
 
 /**
+ * How payments are taken on THIS server. `simulated` is a demo host: the whole
+ * checkout runs, but no card exists and no money moves, and every screen that
+ * shows it must say so. `absent` means nothing can be paid with.
+ * `GET /v1/credits/payment-mode`.
+ */
+export interface PaymentMode {
+  mode: 'real' | 'simulated' | 'absent';
+  /** Plain words for a screen: "Demo payments: no card is charged." */
+  label: string;
+}
+
+/**
+ * Proof of a credit purchase. `GET /v1/credits/purchases/:id/receipt`, paid
+ * purchases only. GST is one eleventh of the GST-inclusive price.
+ */
+export interface PurchaseReceipt {
+  receiptNumber: string;
+  purchaseId: string;
+  issuedAt: IsoDateTime;
+  description: string;
+  credits: number;
+  totalAud: MoneyString;
+  gstAud: MoneyString;
+  exGstAud: MoneyString;
+  provider: string;
+  /** True when no money moved (a demo host): the receipt says so and is not a tax invoice. */
+  simulated: boolean;
+  note: string;
+}
+
+/**
  * Which rail a payment would go through.
  *
  * `'none'` is a real, expected value rather than an error state: no processor
@@ -2206,7 +2237,15 @@ export interface NotificationPrefs {
   productNews: boolean;
 }
 
-export type AlertKind = 'budget' | 'review' | 'credits' | 'recurring' | 'system';
+export type AlertKind =
+  | 'budget'
+  | 'review'
+  | 'credits'
+  | 'recurring'
+  | 'system'
+  | 'price'
+  | 'duplicate'
+  | 'unusual';
 
 /** One entry in the in-app alert feed. */
 export interface AlertItem {

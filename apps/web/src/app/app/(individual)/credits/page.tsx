@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import { ButtonLink, Empty, SectionTitle } from '@/design/primitives';
-import { getCreditBalance, getPlanUsage, listCreditPacks, listCreditPurchases } from '@/lib/panels/data';
+import { FREE_TIER_SENTENCE } from '@/lib/free-tier';
+import { getCreditBalance, getPaymentMode, getPlanUsage, listCreditPacks, listCreditPurchases } from '@/lib/panels/data';
 import { purchaseCredits } from '@/lib/panels/credit-actions';
 import { loadWorkspace } from '@/lib/panels/workspace';
 import { CreditsClient } from './CreditsClient';
@@ -22,11 +23,12 @@ export default async function CreditsPage() {
   if (!workspace) return <Empty title="No personal workspace yet" />;
 
   const path = '/app/credits';
-  const [plan, balance, packs, purchases] = await Promise.all([
+  const [plan, balance, packs, purchases, mode] = await Promise.all([
     getPlanUsage(workspace.id),
     getCreditBalance(workspace.id),
     listCreditPacks(workspace.id),
     listCreditPurchases(workspace.id),
+    getPaymentMode(workspace.id).catch(() => null),
   ]);
 
   return (
@@ -35,10 +37,15 @@ export default async function CreditsPage() {
         <SectionTitle
           as="h1"
           title="Credits"
-          lede="Scans you bought or were given for free. One scan costs one credit, and credits never expire."
+          lede={`${FREE_TIER_SENTENCE} One scan costs one credit, and credits never expire.`}
         />
         <ButtonLink href="/app/credits/buy">Buy credits</ButtonLink>
       </div>
+      {mode?.mode === 'simulated' ? (
+        <div role="status" className="rounded-[var(--radius-md)] border border-[var(--color-warn)] bg-[var(--color-warn-soft)] p-4 text-[13px] leading-relaxed text-[var(--color-ink)]">
+          <strong>Demo payments.</strong> {mode.label}
+        </div>
+      ) : null}
       <CreditsClient
         plan={plan}
         balance={balance}

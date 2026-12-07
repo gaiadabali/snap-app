@@ -32,6 +32,9 @@ import type {
   YourtalLinkStatus,
 } from '@snap/api-contract';
 import type { ConsumptionTaxReport, InstalledTaxRules } from '@snap/api-contract';
+import type { AlertItem, PaymentMode, PurchaseReceipt } from '@snap/api-contract';
+import type { Flag } from '@snap/api-contract/anomaly';
+import type { DeductibleHighlight } from '@snap/api-contract/deductible';
 
 import { api, ApiError } from '@/lib/api/server';
 
@@ -115,6 +118,26 @@ export const listMembers = (workspaceId: string) =>
 export const listCreditPacks = (workspaceId: string) => api<CreditPack[]>('/v1/credit-packs', { workspaceId });
 
 export const getCreditBalance = (workspaceId: string) => api<CreditBalance>('/v1/credits', { workspaceId });
+
+/** `GET /v1/alerts`: price rises, subscriptions, duplicates and unusual receipts from the caller's own records. */
+export const listAlerts = (workspaceId: string) => api<AlertItem[]>('/v1/alerts', { workspaceId });
+
+/** `GET /v1/flags`: receipts and statement lines worth a second look. */
+export const listFlags = (workspaceId: string) =>
+  api<{ flags: Flag[]; disclaimer: string }>('/v1/flags', { workspaceId });
+
+export const getDocumentFlags = (workspaceId: string, id: string) =>
+  api<{ flags: Flag[]; disclaimer: string }>(`/v1/flags/document/${encodeURIComponent(id)}`, { workspaceId });
+
+/** `GET /v1/deductible/:id`: which lines look deductible, by category. */
+export const getDeductible = (workspaceId: string, id: string) =>
+  api<DeductibleHighlight>(`/v1/deductible/${encodeURIComponent(id)}`, { workspaceId });
+
+/** `GET /v1/credits/payment-mode`: real, simulated (demo host) or absent. */
+export const getPaymentMode = (workspaceId: string) => api<PaymentMode>('/v1/credits/payment-mode', { workspaceId });
+
+export const getPurchaseReceipt = (workspaceId: string, id: string) =>
+  api<PurchaseReceipt>(`/v1/credits/purchases/${encodeURIComponent(id)}/receipt`, { workspaceId });
 
 export const listCreditPurchases = (workspaceId: string) =>
   api<CreditPurchase[]>('/v1/credits/purchases', { workspaceId });

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
 
 import { cx } from '@/design/primitives/cx';
+import { ANDROID_FALLBACK_HREF, IOS_FALLBACK_HREF, storeLinks } from '@/lib/store-links';
 
 import { Icon } from './icons';
 
@@ -224,22 +225,47 @@ export function Btn({
  * belong on /download.
  */
 export function StoreButtons({ className, compact = false }: { className?: string; compact?: boolean }) {
+  // Set only when a real listing exists (lib/store-links.ts); otherwise both
+  // buttons keep going to /download, which has the web app and the Android file.
+  const links = storeLinks();
+  const android = (
+    <>
+      <AndroidGlyph />
+      <span>
+        <span className="store-meta">{compact ? 'Android 7.0+' : 'Get it for Android'}</span>
+        <span className="store-name">{links.play ? 'Google Play' : 'Download the app'}</span>
+      </span>
+    </>
+  );
+  const iphone = (
+    <>
+      <Icon name="phone" size={24} strokeWidth={1.6} />
+      <span>
+        <span className="store-meta">{compact ? 'iOS 15+' : 'Get it for iPhone'}</span>
+        <span className="store-name">{links.ios ? 'App Store' : 'Open on iPhone'}</span>
+      </span>
+    </>
+  );
   return (
     <div className={cx('flex flex-wrap items-center gap-3', className)}>
-      <Link href="/download" className="store">
-        <AndroidGlyph />
-        <span>
-          <span className="store-meta">{compact ? 'Android 7.0+' : 'Get it for Android'}</span>
-          <span className="store-name">Download the app</span>
-        </span>
-      </Link>
-      <Link href="/download#iphone" className="store">
-        <Icon name="phone" size={24} strokeWidth={1.6} />
-        <span>
-          <span className="store-meta">{compact ? 'iOS 15+' : 'Get it for iPhone'}</span>
-          <span className="store-name">App Store</span>
-        </span>
-      </Link>
+      {links.play ? (
+        <a href={links.play} className="store" rel="noopener noreferrer">
+          {android}
+        </a>
+      ) : (
+        <Link href={ANDROID_FALLBACK_HREF} className="store">
+          {android}
+        </Link>
+      )}
+      {links.ios ? (
+        <a href={links.ios} className="store" rel="noopener noreferrer">
+          {iphone}
+        </a>
+      ) : (
+        <Link href={IOS_FALLBACK_HREF} className="store">
+          {iphone}
+        </Link>
+      )}
     </div>
   );
 }

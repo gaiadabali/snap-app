@@ -59,6 +59,14 @@ RUN mkdir -p public
 ARG NEXT_PUBLIC_FREE_TAX_RETURNS_URL=""
 ENV NEXT_PUBLIC_FREE_TAX_RETURNS_URL=${NEXT_PUBLIC_FREE_TAX_RETURNS_URL}
 
+# The store listings the App Store / Google Play buttons use (apps/web/src/lib/store-links.ts).
+# Empty means "no listing yet": the buttons fall back to /download. Only the stores'
+# own hosts are accepted. Never guessed.
+ARG NEXT_PUBLIC_IOS_APP_STORE_URL=""
+ARG NEXT_PUBLIC_GOOGLE_PLAY_URL=""
+ENV NEXT_PUBLIC_IOS_APP_STORE_URL=${NEXT_PUBLIC_IOS_APP_STORE_URL}
+ENV NEXT_PUBLIC_GOOGLE_PLAY_URL=${NEXT_PUBLIC_GOOGLE_PLAY_URL}
+
 RUN pnpm build
 
 # ── runtime ──────────────────────────────────────────────────────────────────
