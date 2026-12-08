@@ -5,6 +5,8 @@ import { api } from '@/lib/api/server';
 import { apiErrorCode } from '@/lib/auth/auth-errors';
 import { safeReturnPath } from '@/lib/auth/safe-redirect';
 import { YOURTAL_FLOW_COOKIE, YOURTAL_FLOW_COOKIE_OPTIONS } from '@/lib/auth/yourtal-flow';
+import { isPopupId } from '@/lib/auth/popup/god-auth-popup';
+import { markPopup, throughPopup } from '@/lib/auth/popup/yourtal-popup';
 
 type StartResult = { url: string; flowId: string; expiresAt: string };
 
@@ -29,6 +31,8 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   const teenInvite = params.get('teenInvite') ?? undefined;
   // The "keep your account" prompt (3.6.e): the API ties the flow to THIS session's account.
   const move = params.get('move') === '1';
+  // Opened as a popup window (`?popup=<id>`): the callback hands back to the tab that opened it.
+  const popup = params.get('popup');
 
   let result: StartResult;
   try {
@@ -53,10 +57,14 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     const url = publicUrl(signUp ? '/register' : '/sign-in');
     url.searchParams.set('error', code);
     url.searchParams.set('returnTo', returnTo);
-    return NextResponse.redirect(url);
+    const response = NextResponse.redirect(throughPopup(url, !move && isPopupId(popup) ? popup : null));
+    markPopup(response, null);
+    return response;
   }
 
   const response = NextResponse.redirect(result.url);
   response.cookies.set(YOURTAL_FLOW_COOKIE, result.flowId, YOURTAL_FLOW_COOKIE_OPTIONS);
+  // A move (3.6.e) always runs in the page itself.
+  markPopup(response, move ? null : popup);
   return response;
 }

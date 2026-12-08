@@ -9,6 +9,7 @@ import { destinationAfterYourtalSignIn } from '@/lib/auth/yourtal-destination';
 import { yourtalErrorCode } from '@/lib/auth/yourtal-errors';
 import { safeReturnPath } from '@/lib/auth/safe-redirect';
 import { FTR_SEND_COOKIE, YOURTAL_FLOW_COOKIE, YOURTAL_FLOW_COOKIE_PATH } from '@/lib/auth/yourtal-flow';
+import { clearPopup, popupIdOf, throughPopup } from '@/lib/auth/popup/yourtal-popup';
 import { loadWorkspace } from '@/lib/panels/workspace';
 import { YOURTAL_MOVE_MISMATCH, YOURTAL_MOVE_PARAM } from '@/lib/yourtal-move';
 
@@ -42,17 +43,19 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
 
   // A send to Free Tax Returns (group 4.8.a) comes back here too; its marker cookie says so.
   if (flowId && request.cookies.get(FTR_SEND_COOKIE)?.value === flowId) return finishSend(request, flowId);
+  // A sign-in opened as a popup: every exit below goes through `/auth/popup-done` (GOD apps, 2026-12-08).
+  const popup = popupIdOf(request);
 
   const providerError = params.get('error');
   if (providerError) {
-    return failure(yourtalErrorCode(providerError, params.get('error_description')));
+    return failure(yourtalErrorCode(providerError, params.get('error_description')), popup);
   }
 
   const code = params.get('code');
   const state = params.get('state');
   const iss = params.get('iss');
   if (!flowId || !code || !state || !iss) {
-    return failure('link_invalid');
+    return failure('link_invalid', popup);
   }
 
   let result: FinishResult;
@@ -65,7 +68,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   } catch (error) {
     const code = apiErrorCode(error, 'yourtal_failed');
     if (code === 'yourtal_email_mismatch') return moveMismatch();
-    return failure(code);
+    return failure(code, popup);
   }
 
   const destination = destinationAfterYourtalSignIn(result.workspaces, result.returnTo);
@@ -75,7 +78,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     target = publicUrl('/invite-not-for-you');
     target.searchParams.set('next', destination);
   }
-  const response = NextResponse.redirect(target);
+  const response = NextResponse.redirect(throughPopup(target, popup));
   response.cookies.set(SESSION_COOKIE, result.token, AUTH_COOKIE_OPTIONS);
   clearFlowCookie(response);
   return response;
@@ -90,12 +93,12 @@ function moveMismatch(): NextResponse {
   return response;
 }
 
-function failure(code: AuthErrorCode): NextResponse {
+function failure(code: AuthErrorCode, popup: string | null = null): NextResponse {
   // The stored returnTo is owned by the API and not known on a failure, so the
   // person retries from the plain sign-in page.
   const url = publicUrl('/sign-in');
   url.searchParams.set('error', code);
-  const response = NextResponse.redirect(url);
+  const response = NextResponse.redirect(throughPopup(url, popup));
   clearFlowCookie(response);
   return response;
 }
@@ -104,6 +107,7 @@ function failure(code: AuthErrorCode): NextResponse {
 function clearFlowCookie(response: NextResponse): void {
   response.cookies.delete({ name: YOURTAL_FLOW_COOKIE, path: YOURTAL_FLOW_COOKIE_PATH });
   response.cookies.delete({ name: FTR_SEND_COOKIE, path: YOURTAL_FLOW_COOKIE_PATH });
+  clearPopup(response);
 }
 
 /**
