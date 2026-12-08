@@ -57,7 +57,7 @@ export function GodConsentPromptView({
           type="button"
           onClick={onAccept}
           disabled={!ticked || busy}
-          className="inline-flex items-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-4 py-2 text-[14px] font-semibold text-[var(--color-accent-ink)] disabled:opacity-50"
+          className="inline-flex items-center rounded-[var(--radius-sm)] bg-[var(--color-action)] px-4 py-2 text-[14px] font-semibold text-[var(--color-on-action)] disabled:opacity-50"
         >
           Accept
         </button>

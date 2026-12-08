@@ -20,7 +20,6 @@ export function HomePartOfGod() {
         <div className="rounded-[var(--s-radius)] border border-[var(--s-edge)] bg-[var(--s-mist)] px-6 py-10 sm:px-12 sm:py-12">
           <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
             <div>
-              <p className="kicker">Part of {god.name}</p>
               <h2 id="home-god-title" className="mt-3 text-[1.5rem] font-[650] leading-tight text-[var(--s-ink)]">
                 SnapApps is part of {god.name} ({god.fullName}).
               </h2>

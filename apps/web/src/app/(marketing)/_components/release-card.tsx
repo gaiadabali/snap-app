@@ -38,7 +38,7 @@ export function ReleaseCard({
   return (
     <div className={cx('card flex h-full min-w-0 flex-col p-7 sm:p-9', className)}>
       <div className="flex items-center justify-between gap-3">
-        <span className="kicker">{platform}</span>
+        <span className="font-semibold">{platform}</span>
         <span
           className={cx(
             'rounded-full px-3 py-1 text-[0.75rem] font-semibold tracking-[-0.005em]',

@@ -52,7 +52,7 @@ export default async function AnalyticsPage({
             className={cx(
               'rounded-full px-3 py-1.5 text-[13px] font-semibold',
               r.value === range
-                ? 'bg-[var(--color-accent)] text-[var(--color-accent-ink)]'
+                ? 'bg-[var(--color-action)] text-[var(--color-on-action)]'
                 : 'bg-[var(--color-surface-alt)] text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]',
             )}
           >

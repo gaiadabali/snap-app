@@ -104,7 +104,7 @@ export function PanelShell({
             <GodSwitcher adultBrands={mailListedIn(nav)} />
             {switchLink ? <span className="hidden sm:inline">{switchLink}</span> : null}
             <div
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-accent)] text-[12px] font-bold text-[var(--color-accent-ink)]"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-action)] text-[12px] font-bold text-[var(--color-on-action)]"
               title={`${user.displayName} · ${user.email}`}
             >
               {user.initials}

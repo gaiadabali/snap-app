@@ -145,7 +145,7 @@ export default async function ImpersonateConfirmPage({
           </Field>
           <button
             type="submit"
-            className="h-10 rounded-[var(--radius-md)] bg-[var(--color-accent)] px-4 text-[14px] font-semibold text-[var(--color-accent-ink)]"
+            className="h-10 rounded-[var(--radius-md)] bg-[var(--color-action)] px-4 text-[14px] font-semibold text-[var(--color-on-action)]"
           >
             Search
           </button>
@@ -173,7 +173,7 @@ export default async function ImpersonateConfirmPage({
                   </div>
                   <Link
                     href={`/admin/impersonate/${userId}?tenantId=${encodeURIComponent(t.tenantId)}`}
-                    className="rounded-[var(--radius-md)] bg-[var(--color-accent)] px-3 py-1.5 text-[13px] font-semibold text-[var(--color-accent-ink)]"
+                    className="rounded-[var(--radius-md)] bg-[var(--color-action)] px-3 py-1.5 text-[13px] font-semibold text-[var(--color-on-action)]"
                   >
                     Use this tenant
                   </Link>
