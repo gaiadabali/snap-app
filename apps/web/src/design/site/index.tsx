@@ -396,4 +396,4 @@ export function TextLink({ href, children, className }: { href: string; children
 
 /** The plain statement every figure on the site rests on. */
 export const ILLUSTRATIVE_NOTE =
-  'Example screens. Every figure is made up and adds up.';
+  'The screens show a made-up household, and every figure adds up.';

@@ -2,8 +2,11 @@ import Link from 'next/link';
 
 import { BUSINESS_SURFACES_ENABLED } from '@/lib/features';
 import { ILLUSTRATIVE_NOTE, StoreButtons } from '@/design/site';
-import { SnapLockup } from '@/design/site/icons';
+import { Icon, SnapLockup } from '@/design/site/icons';
 import { GOD_BRANDS, otherBrandSites } from '@/lib/god-brands';
+
+/** The one Trust and privacy page every GOD site links to (owner 2026-12-08). */
+export const TRUST_URL = 'https://god.gaiada.com/trust-and-privacy/';
 
 const COLUMNS: Array<{ heading: string; links: Array<{ href: string; label: string }> }> = [
   {
@@ -102,7 +105,16 @@ export function SiteFooter() {
               {GOD_BRANDS.god.label}
             </a>
           </span>
-          <span>{ILLUSTRATIVE_NOTE} Not tax advice.</span>
+          <span className="flex flex-wrap items-center gap-x-4 gap-y-3">
+            <span>{ILLUSTRATIVE_NOTE} Not tax advice.</span>
+            <a
+              href={TRUST_URL}
+              className="inline-flex h-10 items-center gap-2 rounded-full border-2 border-[var(--s-brand-text)] px-4 text-[0.875rem] font-semibold text-[var(--s-brand-text)] transition-colors hover:bg-[var(--s-brand-soft)]"
+            >
+              <Icon name="lock" size={16} />
+              Trust and privacy
+            </a>
+          </span>
         </div>
       </div>
     </footer>

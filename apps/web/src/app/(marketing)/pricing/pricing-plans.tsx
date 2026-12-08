@@ -30,7 +30,7 @@ function CtaLink({
 }) {
   const variants = {
     primary:
-      'bg-[var(--color-accent)] text-[var(--color-accent-ink)] hover:bg-[var(--color-accent-hover)]',
+      'bg-[var(--color-action)] text-[var(--color-on-action)] hover:bg-[var(--color-action-hover)]',
     secondary:
       'bg-transparent text-[var(--color-ink)] border border-[var(--color-rule-strong)] hover:bg-[var(--color-surface-alt)]',
   } as const;

@@ -246,7 +246,7 @@ export default async function DownloadPage() {
           <Reveal className="card grid gap-0 lg:grid-cols-[0.95fr_1.05fr]">
             <div className="p-7 sm:p-10 lg:border-r lg:border-[var(--s-edge)]">
               <div className="flex items-center justify-between gap-3">
-                <span className="kicker">Android · direct APK</span>
+                <span className="font-semibold">Android</span>
                 <span className="rounded-full bg-[var(--s-green-soft)] px-3 py-1 text-[0.75rem] font-semibold text-[var(--s-green)]">
                   Available now
                 </span>
@@ -364,7 +364,7 @@ export default async function DownloadPage() {
                 className="night grain flex h-full flex-col rounded-[var(--s-radius)] p-7 sm:p-9"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="kicker">Web app</span>
+                  <span className="font-semibold">Web app</span>
                   <span className="rounded-full bg-[var(--s-green-soft)] px-3 py-1 text-[0.75rem] font-semibold text-[var(--s-green)]">
                     Available now
                   </span>

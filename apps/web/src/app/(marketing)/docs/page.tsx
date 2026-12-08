@@ -12,7 +12,6 @@ export default function DocsIndexPage() {
   return (
     <div className="docs-hub">
       <header className="docs-hero">
-        <div className="kicker">Documentation</div>
         <h1 className="docs-title docs-title-hub">How SnapApps works</h1>
         <p className="lede">
           Guides for using the product day to day — capturing receipts, correcting what the model

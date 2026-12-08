@@ -93,7 +93,6 @@ export function HomeStory() {
       <section className="sa-hero" aria-labelledby="sa-h1">
         <div className="sa-wrap sa-hero-grid">
           <div className="sa-hero-text">
-            <p className="sa-kicker">Free to start. On iPhone, Android and the web.</p>
             <h1 id="sa-h1" className="sa-display sa-h1">
               Every receipt. Every line.
             </h1>
@@ -123,7 +122,6 @@ export function HomeStory() {
           </div>
           <div className="sa-hero-visual">
             <Receipt mode="claim" />
-            <p className="sa-sample">Example</p>
           </div>
         </div>
       </section>
@@ -156,7 +154,7 @@ export function HomeStory() {
           docket is a valid tax invoice. The original photo stays on file for five years.
         </p>
         <p className="sa-fine">
-          Example. This docket totals {aud(totalCents())}, with {aud(gstCents())} GST in it.
+          This docket totals {aud(totalCents())}, with {aud(gstCents())} GST in it.
         </p>
       </Step>
 
@@ -182,7 +180,7 @@ export function HomeStory() {
           Lines are sorted into work expense categories, such as work clothing, tools, phone and internet, and each
           category is tied to the matching item on your tax return.
         </p>
-        <p className="sa-fine">Example. What you can claim depends on you and your job.</p>
+        <p className="sa-fine">What you can claim depends on you and your job.</p>
       </Step>
 
       <Step
@@ -216,7 +214,6 @@ export function HomeStory() {
           Set a monthly budget for the whole lot or for each category, such as groceries or fuel. SnapApps shows what
           you have spent against it and warns you before you run out.
         </p>
-        <p className="sa-fine">Example.</p>
       </Step>
 
       <Step
@@ -264,7 +261,6 @@ export function HomeStory() {
           Charges that look doubled, unfair or possibly fraudulent get flagged, so you can ask the question while you
           can still get the money back.
         </p>
-        <p className="sa-fine">Example.</p>
       </Step>
 
       <Step
@@ -298,7 +294,6 @@ export function HomeStory() {
           worksheet there, so you claim what you spent instead of what you remembered.
         </p>
         <p>A bigger, easier, safer tax return, and fewer receipts lost in the glovebox.</p>
-        <p className="sa-fine">Example.</p>
         <Link href="/features" className="sa-link">
           See everything SnapApps does
         </Link>

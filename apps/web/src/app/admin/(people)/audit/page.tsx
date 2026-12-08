@@ -105,7 +105,7 @@ export default async function AuditTrailPage({
         </Field>
         <button
           type="submit"
-          className="h-10 rounded-[var(--radius-md)] bg-[var(--color-accent)] px-4 text-[14px] font-semibold text-[var(--color-accent-ink)]"
+          className="h-10 rounded-[var(--radius-md)] bg-[var(--color-action)] px-4 text-[14px] font-semibold text-[var(--color-on-action)]"
         >
           Filter
         </button>

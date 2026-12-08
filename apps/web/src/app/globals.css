@@ -49,6 +49,11 @@
   --color-accent-deep: #A42F10;
   --color-accent-soft: #FBE0D9;
   --color-accent-ink:  #0F172A;
+  /* Primary buttons (owner 2026-12-08): red fill, white label. #CE4927 is #EA542D darkened until white on it
+     reaches 4.56:1 (AA, 4.5 needed; #EA542D itself is only 3.62:1). Use these three for any button. */
+  --color-action:       #CE4927;
+  --color-action-hover: #B83F20;
+  --color-on-action:    #FFFFFF;
   --color-scan:        #E8801F;
 
   --color-risk:        #B3123F;
