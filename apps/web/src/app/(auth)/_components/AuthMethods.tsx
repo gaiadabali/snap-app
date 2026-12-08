@@ -7,6 +7,7 @@ import type { AuthNotice } from '@/lib/auth/auth-errors';
 import { config } from '@/lib/config';
 
 import { AuthField, AuthInput } from './ui';
+import { YourtalPopupLink } from './YourtalPopupLink';
 
 /**
  * The ways in: YourTal (first, when the server has it configured), Google
@@ -149,7 +150,8 @@ export function AuthMethods({
                * cookie), and a prefetched Link would run it on every view of
                * this page. Same for Google below.
                */}
-              <a
+              {/* GOD apps (2026-12-08): opens YourTal in a popup window; still a plain link without one. */}
+              <YourtalPopupLink
                 href={
                   mode === 'register'
                     ? `/auth/yourtal?signUp=1&returnTo=${encodeURIComponent(returnTo)}`
@@ -158,7 +160,7 @@ export function AuthMethods({
                 className="btn btn-primary btn-lg w-full"
               >
                 {mode === 'register' ? 'Create account with YourTal' : 'Continue with YourTal'}
-              </a>
+              </YourtalPopupLink>
               <p className="auth-method-note">One account for SnapApps, YourTal and our other apps.</p>
               {mode === 'register' ? <div className="auth-divider">or</div> : null}
             </>

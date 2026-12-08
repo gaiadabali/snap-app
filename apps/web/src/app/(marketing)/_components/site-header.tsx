@@ -7,6 +7,8 @@ import { useEffect, useState } from 'react';
 import { cx } from '@/design/primitives/cx';
 import { Icon, SnapLockup } from '@/design/site/icons';
 
+import { YourtalPopupLink } from '../../(auth)/_components/YourtalPopupLink';
+
 import { ThemeToggle } from './theme-toggle';
 
 /**
@@ -95,15 +97,21 @@ export function SiteHeader() {
 
         <div className="hidden items-center gap-1.5 lg:flex">
           <ThemeToggle />
-          <Link
-            href="/sign-in"
+          {/* GOD apps (2026-12-08): YourTal opens in a popup window; the plain pages without one. */}
+          <YourtalPopupLink
+            href="/auth/yourtal?returnTo=%2Fapp"
+            fallbackHref="/sign-in"
             className="rounded-full px-3.5 py-2 text-[0.9rem] font-[520] text-[var(--s-ink-3)] transition-colors hover:text-[var(--s-ink)]"
           >
             Sign in
-          </Link>
-          <Link href="/register" className="btn btn-primary btn-sm">
+          </YourtalPopupLink>
+          <YourtalPopupLink
+            href="/auth/yourtal?signUp=1&returnTo=%2Fapp"
+            fallbackHref="/register"
+            className="btn btn-primary btn-sm"
+          >
             Start free
-          </Link>
+          </YourtalPopupLink>
         </div>
 
         <div className="flex items-center gap-1 lg:hidden">
