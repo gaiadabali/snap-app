@@ -18,6 +18,10 @@ Both are disclosures of personal information outside Australia, and APP 8 of the
 
 When the Android app reads a receipt on the device itself, it uses Google's ML Kit text recogniser. Your photo and the text read from it stay on your phone, and ML Kit does not send the image or its result to Google. Google does receive usage and performance metrics about the recogniser, which describe how it ran, not what your receipt says. A device without Google Play services simply uses the server reading described above.
 
+## The chat assistant
+
+Snapper is an AI assistant, not a person. It can get things wrong, and it cannot see your account or your receipts. A question you ask, the recent messages in that chat and the page you are on are sent to an AI model provider, OpenRouter, and the model vendors it routes to, so they can write the answer. No account data, name or email address is attached. The words of a chat are never stored. Logs hold only salted hashes of the IP address and chat session, plus counts, timings and topic labels, never the words, and are kept only as long as needed to run and protect the service. Please do not type personal details into the chat. The providers may process what is sent outside Australia, under their own terms. Using the chat is optional.
+
 ## What SnapApps does not do
 
 It does not sell your data, and it does not use your financial data to sell you advertising. Full card numbers are not stored: a card number on a receipt is reduced to the last four digits and the card brand. GPS location in photo metadata is stripped from the copy used for processing and is never indexed.
