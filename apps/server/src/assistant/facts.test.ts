@@ -25,7 +25,7 @@ describe('FACTS', () => {
     expect(f.perScanUniform).toBe(true);
     expect(f.perScanText).toBe('10 cents');
     expect(f.packSizesText).toBe('50, 100 and 250 scans');
-    expect(f.packs.map((p) => p.priceText)).toEqual(['$5.00', '$10.00', '$25.00']);
+    expect(f.packs.map((p) => p.priceText)).toEqual(['AUD $5.00', 'AUD $10.00', 'AUD $25.00']);
     expect(perScan(1_000_000n, 3)).toBe(333_333n);
     expect(perScan(2_000_000n, 3)).toBe(666_667n);
   });
@@ -57,7 +57,7 @@ describe('FACTS', () => {
     const block = factsBlock(factsFromPacks(PACK_ROWS));
     expect(block).toContain(SUPPORT_EMAIL);
     expect(block).toContain('iPhone and Android apps are both available');
-    expect(block).toContain('100 scans for $10.00');
+    expect(block).toContain('100 scans for AUD $10.00');
     expect(block).toContain('10 free scans');
   });
 });

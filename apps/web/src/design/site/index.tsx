@@ -45,7 +45,7 @@ export function aud(amount: string, opts: { cents?: boolean; sign?: boolean } = 
   const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   const fraction = (frac + '00').slice(0, 2);
   const body = cents || fraction !== '00' ? `${grouped}.${fraction}` : grouped;
-  return `${negative ? '−' : ''}${sign ? '$' : ''}${body}`;
+  return `${negative ? '−' : ''}${sign ? 'AUD $' : ''}${body}`;
 }
 
 /* ── Layout ─────────────────────────────────────────────────────────────── */

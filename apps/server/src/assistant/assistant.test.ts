@@ -231,7 +231,7 @@ describe('model answers', () => {
     const system = s.calls[0]?.messages[0]?.content ?? '';
     for (const section of ['# FACTS', '# VERIFIED', '# PAGES', '# CONTEXT']) expect(system).toContain(section);
     expect(system).toContain('10 cents');
-    expect(system).toContain('100 scans for $10.00');
+    expect(system).toContain('100 scans for AUD $10.00');
     expect(system).toContain('starts with 10 free scans');
     expect(s.answers.at(-1)).toMatchObject({ intent: 'pricing', tokensIn: 100, model: 'z-ai/glm-5.3-flash' });
   });
@@ -248,7 +248,7 @@ describe('model answers', () => {
     const s = setup({ script: ['The GST in $110 is $10.00, one eleventh of the total.'] });
     const { frames } = await chat(s, chatReq('how much GST is in $110'));
     const system = s.calls[0]?.messages[0]?.content ?? '';
-    expect(system).toMatch(/# VERIFIED\n- The GST in \$110\.00 is \$10\.00/);
+    expect(system).toMatch(/# VERIFIED\n- The GST in AUD \$110\.00 is AUD \$10\.00/);
     expect(deltas(frames)).toBe('The GST in $110 is $10.00, one eleventh of the total.');
     expect(ev(frames, 'replace')).toHaveLength(0);
   });

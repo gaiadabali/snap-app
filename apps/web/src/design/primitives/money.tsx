@@ -35,7 +35,7 @@ const CURRENCY_FORMATS: Record<
   string,
   { symbol: string; decimals: number; group: string; decimal: string; space: boolean }
 > = {
-  AUD: { symbol: '$', decimals: 2, group: ',', decimal: '.', space: false },
+  AUD: { symbol: 'AUD $', decimals: 2, group: ',', decimal: '.', space: false },
   IDR: { symbol: 'Rp', decimals: 0, group: '.', decimal: ',', space: true },
 };
 

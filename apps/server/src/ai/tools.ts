@@ -30,7 +30,7 @@ export type ToolResult = {
 };
 
 const aud = (v: string | number): string =>
-  `$${Number(v).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  `AUD $${Number(v).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 // Australia-specific: these tools answer GST questions under Australian law
 // only (see the file banner above — "ATO", "IRD or ATO" confusion is the
@@ -166,8 +166,8 @@ export const TOOLS = {
   gst_registration(): ToolResult {
     return {
       answer:
-        'You must register for GST once your GST turnover is $75,000 or more a year ' +
-        '($150,000 or more for a non-profit organisation). Below that, registering is optional. ' +
+        'You must register for GST once your GST turnover is AUD $75,000 or more a year ' +
+        '(AUD $150,000 or more for a non-profit organisation). Below that, registering is optional. ' +
         'Anyone who provides taxi or ride-sourcing services must register for GST regardless of turnover.',
       data: { businessThreshold: '75000', nonProfitThreshold: '150000', rideSourcingRegardless: true },
       source: 'A New Tax System (Goods and Services Tax) Act 1999, s 23-15 and s 144-5; ATO: Registering for GST.',

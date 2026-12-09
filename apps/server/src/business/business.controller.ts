@@ -213,7 +213,7 @@ export class BusinessController {
     if ('error' in outcome) {
       if (outcome.error === 'not_found') throw new NotFoundException('No such invoice.');
       throw new BadRequestException(
-        `That is more than the $${Number(outcome.due ?? 0).toFixed(2)} still owing.`,
+        `That is more than the AUD $${Number(outcome.due ?? 0).toFixed(2)} still owing.`,
       );
     }
     return { id: outcome.id };
@@ -252,7 +252,7 @@ export class BusinessController {
     if ('error' in outcome) {
       if (outcome.error === 'not_found') throw new NotFoundException('No such bill.');
       throw new BadRequestException(
-        `That is more than the $${Number(outcome.due ?? 0).toFixed(2)} still owing.`,
+        `That is more than the AUD $${Number(outcome.due ?? 0).toFixed(2)} still owing.`,
       );
     }
     return { paid: true };
@@ -480,11 +480,11 @@ export class BusinessController {
           throw new NotFoundException('No such statement line.');
         case 'not_money_in':
           throw new UnprocessableEntityException(
-            `That line is money out (-$${Math.abs(Number(outcome.lineAmount)).toFixed(2)}) — only money coming in can ground a savings contribution.`,
+            `That line is money out (-AUD $${Math.abs(Number(outcome.lineAmount)).toFixed(2)}) — only money coming in can ground a savings contribution.`,
           );
         case 'exceeds_line':
           throw new UnprocessableEntityException(
-            `That is more than the $${Number(outcome.lineAmount).toFixed(2)} on this line ($${Number(outcome.available).toFixed(2)} of it is still unclaimed).`,
+            `That is more than the AUD $${Number(outcome.lineAmount).toFixed(2)} on this line (AUD $${Number(outcome.available).toFixed(2)} of it is still unclaimed).`,
           );
       }
     }

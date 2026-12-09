@@ -235,10 +235,10 @@ export function splitRestCents(split: ReceiptSplit): bigint {
   return split.parts.filter((p) => p.rest).reduce((a, p) => a + p.cents, 0n);
 }
 
-/** Whole cents as Australian dollars, like `$1,234.50` or `-$5.00`. */
+/** Whole cents as Australian dollars, like `AUD $1,234.50` or `-AUD $5.00`. */
 export function formatAud(cents: bigint): string {
   const neg = cents < 0n;
   const abs = neg ? -cents : cents;
   const dollars = (abs / 100n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  return `${neg ? '-' : ''}$${dollars}.${(abs % 100n).toString().padStart(2, '0')}`;
+  return `${neg ? '-' : ''}AUD $${dollars}.${(abs % 100n).toString().padStart(2, '0')}`;
 }

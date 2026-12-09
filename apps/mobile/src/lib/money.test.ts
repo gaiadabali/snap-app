@@ -75,7 +75,7 @@ describe('sale GST lands on a whole cent', () => {
     expect(gst).toBe('1.7500');
     expect(total).toBe('19.2000');
     // And the same must hold once rendered, not only in the maths.
-    expect(formatAud(total)).toBe('$19.20');
+    expect(formatAud(total)).toBe('AUD $19.20');
   });
 
   it('never produces a fraction of a cent', () => {
@@ -87,23 +87,23 @@ describe('sale GST lands on a whole cent', () => {
 
 describe('formatAud', () => {
   it('rounds to the cent instead of truncating', () => {
-    expect(formatAud('1.7450')).toBe('$1.75');
-    expect(formatAud('19.1950')).toBe('$19.20');
-    expect(formatAud('0.9950')).toBe('$1.00');
+    expect(formatAud('1.7450')).toBe('AUD $1.75');
+    expect(formatAud('19.1950')).toBe('AUD $19.20');
+    expect(formatAud('0.9950')).toBe('AUD $1.00');
   });
 
   it('groups thousands', () => {
-    expect(formatAud('1848.00')).toBe('$1,848.00');
-    expect(formatAud('50570.1200')).toBe('$50,570.12');
+    expect(formatAud('1848.00')).toBe('AUD $1,848.00');
+    expect(formatAud('50570.1200')).toBe('AUD $50,570.12');
   });
 
   it('drops cents on request, still rounding', () => {
-    expect(formatAud('50570.1200', { cents: false })).toBe('$50,570');
-    expect(formatAud('999.60', { cents: false })).toBe('$1,000');
+    expect(formatAud('50570.1200', { cents: false })).toBe('AUD $50,570');
+    expect(formatAud('999.60', { cents: false })).toBe('AUD $1,000');
   });
 
   it('handles negatives and nulls', () => {
-    expect(formatAud('-110.00')).toBe('-$110.00');
+    expect(formatAud('-110.00')).toBe('-AUD $110.00');
     expect(formatAud(null)).toBe('—');
     expect(formatAud(undefined)).toBe('—');
   });
@@ -114,9 +114,9 @@ describe('formatMoney', () => {
     for (const v of ['1.7450', '19.1950', '0.9950', '1848.00', '50570.1200', '-110.00', '0']) {
       expect(formatMoney(v, 'AUD')).toBe(formatAud(v));
     }
-    expect(formatMoney('1234.56', 'AUD')).toBe('$1,234.56');
-    expect(formatMoney('-1234.56', 'AUD')).toBe('-$1,234.56');
-    expect(formatMoney('999.60', 'AUD', { cents: false })).toBe('$1,000');
+    expect(formatMoney('1234.56', 'AUD')).toBe('AUD $1,234.56');
+    expect(formatMoney('-1234.56', 'AUD')).toBe('-AUD $1,234.56');
+    expect(formatMoney('999.60', 'AUD', { cents: false })).toBe('AUD $1,000');
   });
 
   it('prints rupiah with Rp, dot grouping and no decimals', () => {
@@ -144,7 +144,7 @@ describe('formatMoney', () => {
   });
 
   it('treats a missing currency as AUD and a missing value as a dash', () => {
-    expect(formatMoney('5', undefined)).toBe('$5.00');
+    expect(formatMoney('5', undefined)).toBe('AUD $5.00');
     expect(formatMoney(null, 'IDR')).toBe('—');
     expect(formatMoney(undefined, 'USD')).toBe('—');
   });
@@ -173,16 +173,16 @@ describe('formatTotals: one figure per currency, never one sum', () => {
   });
 
   it('keeps AUD and IDR apart instead of adding them', () => {
-    expect(formatTotals([d('12.5000', 'AUD'), d('70900', 'IDR'), d('20', 'IDR')], 'AUD')).toBe('$12.50 + Rp 70.920');
+    expect(formatTotals([d('12.5000', 'AUD'), d('70900', 'IDR'), d('20', 'IDR')], 'AUD')).toBe('AUD $12.50 + Rp 70.920');
   });
 
   it('puts the workspace currency first whichever document comes first', () => {
-    expect(formatTotals([d('70900', 'IDR'), d('12.5', 'AUD')], 'AUD')).toBe('$12.50 + Rp 70.900');
+    expect(formatTotals([d('70900', 'IDR'), d('12.5', 'AUD')], 'AUD')).toBe('AUD $12.50 + Rp 70.900');
     expect(formatTotals([d('70900', 'IDR')], 'AUD')).toBe('Rp 70.900');
   });
 
   it('a document with no currency counts in the workspace currency; empty is zero', () => {
-    expect(formatTotals([d('1.10'), d('2.20')], 'AUD')).toBe('$3.30');
+    expect(formatTotals([d('1.10'), d('2.20')], 'AUD')).toBe('AUD $3.30');
     expect(formatTotals([], 'IDR')).toBe('Rp 0');
   });
 });

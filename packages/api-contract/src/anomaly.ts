@@ -60,7 +60,7 @@ export function toCents(value: string | null | undefined): number {
   return Number.isFinite(n) ? Math.round(n * 100) : 0;
 }
 
-const money = (cents: number): string => `$${(Math.abs(cents) / 100).toFixed(2)}`;
+const money = (cents: number): string => `AUD $${(Math.abs(cents) / 100).toFixed(2)}`;
 
 export const normaliseName = (s: string): string =>
   s
