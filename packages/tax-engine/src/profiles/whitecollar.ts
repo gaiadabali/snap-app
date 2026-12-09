@@ -14,8 +14,8 @@ export const OFFICE_CLOTHING_ITEMS: readonly WorksheetItem[] = [
 
 /* D5 — Home-office assets, consumables & professional fees. data.js OFFICE_EQUIPMENT_ITEMS. */
 export const OFFICE_EQUIPMENT_ITEMS: readonly WorksheetItem[] = [
-  { id: 'officeChair', label: 'Office chair (under $300)' },
-  { id: 'deskMonitor', label: 'Desk, monitor or stand (under $300 each)' },
+  { id: 'officeChair', label: 'Office chair (under AUD $300)' },
+  { id: 'deskMonitor', label: 'Desk, monitor or stand (under AUD $300 each)' },
   { id: 'ergoPeripherals', label: 'Ergonomic mouse / keyboard / desk lamp' },
   { id: 'stationery', label: 'Stationery (paper, ink, notebooks, pens)' },
   { id: 'assocDues', label: 'Administrative / secretary association dues' },
@@ -62,8 +62,8 @@ export const whitecollar: OccupationProfile = {
   homeOfficeEnabled: true,
   homeOfficeRate: 'electricity', // ws.hoRate: ATO.HOME_OFFICE_RATE ($0.70/hr)
   homeOfficeTitle: 'Working-from-home fixed-rate calculator',
-  homeOfficeSubtitle: 'Total annual hours worked remotely × $0.70/hr.',
+  homeOfficeSubtitle: 'Total annual hours worked remotely × AUD $0.70/hr.',
   defaultVehicleMethod: 'Cents per km',
-  vehicleMethodNote: 'Daily commute is private — only work-day errands and client visits count. Cents-per-km (capped 5,000 km × $0.88) or logbook for heavier use.',
+  vehicleMethodNote: 'Daily commute is private — only work-day errands and client visits count. Cents-per-km (capped 5,000 km × AUD $0.88) or logbook for heavier use.',
   cheatRows: ['D1', 'D2', 'D3', 'D4', 'D5', 'D9', 'D10', 'D12', 'D14'],
 };

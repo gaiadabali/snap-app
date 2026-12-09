@@ -37,7 +37,7 @@ function engineTreeSha256(): string {
 }
 
 /** Pinned here. Changing the engine means re-pinning this in the same PR, then copying the folder to FTR in a PR there. */
-const ENGINE_TREE_SHA256 = 'eb31dea57a18cedfe35b143dbdc6dc6d87140c7d92b4222857d4c180485fb5b2';
+const ENGINE_TREE_SHA256 = 'f87e900dc658e612e46b4620cc75c9407e0f7115663788e558e24e045a543d06';
 
 describe('tax engine is the agreed bytes', () => {
   it('matches the pinned hash of packages/tax-engine/src', () => {

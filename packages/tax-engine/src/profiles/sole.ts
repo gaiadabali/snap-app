@@ -15,7 +15,7 @@ export const SOLE_CLOTHING_ITEMS: readonly WorksheetItem[] = [
 /* D5 — Business operating equipment, consumables & fees. data.js SOLE_EQUIPMENT_ITEMS. */
 export const SOLE_EQUIPMENT_ITEMS: readonly WorksheetItem[] = [
   { id: 'software', label: 'Software subscriptions (accounting, invoicing, hosting, email)' },
-  { id: 'hardware', label: 'Computing hardware (under $300 each)' },
+  { id: 'hardware', label: 'Computing hardware (under AUD $300 each)' },
   { id: 'drives', label: 'External hard drives & backups' },
   { id: 'stationery', label: 'Office stationery' },
   { id: 'businessCards', label: 'Business cards & marketing print' },
