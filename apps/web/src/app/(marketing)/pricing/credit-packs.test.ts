@@ -27,7 +27,7 @@ const MIGRATION = join(
 );
 
 describe('credit pack pricing', () => {
-  it('is 10c a scan: packs of 50 / 100 / 250 for A$5 / 10 / 25', () => {
+  it('is 10c a scan: packs of 50 / 100 / 250 for AUD $5 / 10 / 25', () => {
     expect(CREDIT_PRICE_AUD).toBe(0.1);
     expect(CREDIT_PACKS).toEqual([
       { credits: 50, priceAud: '5.00' },
