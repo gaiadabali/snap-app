@@ -447,7 +447,7 @@ const LAB_CSS = `
 .lab-box { position: relative; border-radius: 12px; background: var(--card); outline: 1px dashed var(--edge); }
 .lab-box img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .lab-orb { position: relative; width: 64px; height: 64px; border-radius: 50%; margin: 16px;
-  background: var(--card); box-shadow: 0 1px 2px rgb(11 17 26 / 0.06), 0 14px 34px -14px rgb(11 17 26 / 0.3); }
+  background: none; }
 .lab-orb .lab-box { background: transparent; outline: none; }
 .lab-header-mock { display: flex; align-items: center; gap: 4px; width: 300px; height: 56px; padding: 0 12px; border-radius: 16px;
   background: var(--card); border: 1px solid var(--edge); overflow: hidden; }

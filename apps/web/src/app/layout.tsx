@@ -67,6 +67,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  // Pinch-zoom lock (owner, 2026-12-09). iOS Safari ignores user-scalable, so globals.css also sets
+  // `touch-action: pan-x pan-y` and /pinch-lock.js cancels gesturestart.
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#F6F5F0' },
     { media: '(prefers-color-scheme: dark)', color: '#0E1320' },
@@ -158,6 +164,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: MOTION_INIT_SCRIPT }} />
+        {/* Same-origin file, not inline: it needs no CSP allowance. */}
+        <script src="/pinch-lock.js" defer />
       </head>
       <body>{children}</body>
     </html>

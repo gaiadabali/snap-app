@@ -167,6 +167,8 @@
 
 html {
   color-scheme: light dark;
+  /* Pinch and double-tap zoom off, scrolling kept (iOS Safari ignores the viewport's user-scalable). */
+  touch-action: pan-x pan-y;
   scroll-behavior: smooth;
   /* The sticky header's real height, measured. Used to pull the first screen
      up under it and to clear content below it — one number, two jobs. */

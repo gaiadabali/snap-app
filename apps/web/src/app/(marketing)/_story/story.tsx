@@ -192,7 +192,7 @@ export function HomeStory() {
         visual={
           <div className="sa-card sa-budgets">
             <p className="sa-alert" role="status">
-              <span aria-hidden="true" className="sa-dot" /> Groceries: $88 left of $600 this month
+              <span aria-hidden="true" className="story-dot" /> Groceries: $88 left of $600 this month
             </p>
             <ul>
               {BUDGETS.map((b) => (
