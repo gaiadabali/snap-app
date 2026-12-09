@@ -92,9 +92,9 @@ export default function PrivacyPolicyPage() {
           receipts. When you ask it a question, we send that question, the recent messages in that
           chat and the page you are on to an AI model provider, OpenRouter, and the model vendors it
           routes to, so they can write the answer. We attach no account data and no name or email
-          address. We do not keep transcripts of chats. We keep logs for 30 days, and they hold only
-          salted hashes of your IP address and chat session that change every day, plus counts,
-          timings and topic labels, never the words. Please do not type personal details into the
+          address. We never store the words of a chat. The logs hold only salted hashes of your IP
+          address and chat session, plus counts, timings and topic labels, never the words, and
+          they are kept only as long as needed to run and protect the service. Please do not type personal details into the
           chat. The providers may process what you send outside Australia, under their own terms.
           The chat is optional: nothing requires you to use it, and SnapApps works without it. This
           matches the chat assistants section of the{' '}

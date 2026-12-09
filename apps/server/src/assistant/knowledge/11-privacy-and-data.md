@@ -20,7 +20,7 @@ When the Android app reads a receipt on the device itself, it uses Google's ML K
 
 ## The chat assistant
 
-Snapper is an AI assistant, not a person. It can get things wrong, and it cannot see your account or your receipts. A question you ask, the recent messages in that chat and the page you are on are sent to an AI model provider, OpenRouter, and the model vendors it routes to, so they can write the answer. No account data, name or email address is attached. SnapApps does not keep chat transcripts. Logs are kept for 30 days and hold only daily-changing salted hashes of the IP address and chat session, plus counts, timings and topic labels, never the words. Please do not type personal details into the chat. The providers may process what is sent outside Australia, under their own terms. Using the chat is optional.
+Snapper is an AI assistant, not a person. It can get things wrong, and it cannot see your account or your receipts. A question you ask, the recent messages in that chat and the page you are on are sent to an AI model provider, OpenRouter, and the model vendors it routes to, so they can write the answer. No account data, name or email address is attached. The words of a chat are never stored. Logs hold only salted hashes of the IP address and chat session, plus counts, timings and topic labels, never the words, and are kept only as long as needed to run and protect the service. Please do not type personal details into the chat. The providers may process what is sent outside Australia, under their own terms. Using the chat is optional.
 
 ## What SnapApps does not do
 
