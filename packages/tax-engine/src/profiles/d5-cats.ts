@@ -153,17 +153,17 @@ export const CARER_D5_CATS: readonly D5Cat[] = [
 
 /* ---- Office / PA / EA / white-collar (home-office focus, no outdoor PPE) ---- */
 export const OFFICE_D5_CATS: readonly D5Cat[] = [
-  { id: 'homeoffice', label: 'Home-office assets (under $300 each)', items: ['Office chair', 'Desk / sit-stand desk', 'Monitor or stand', 'Ergonomic mouse', 'Ergonomic keyboard', 'Desk lamp', 'Headset / webcam', 'Other home-office asset'] },
+  { id: 'homeoffice', label: 'Home-office assets (under AUD $300 each)', items: ['Office chair', 'Desk / sit-stand desk', 'Monitor or stand', 'Ergonomic mouse', 'Ergonomic keyboard', 'Desk lamp', 'Headset / webcam', 'Other home-office asset'] },
   { id: 'consumables', label: 'Consumables & supplies', items: ['Printer paper', 'Printer ink / toner', 'Notebooks', 'Pens & stationery', 'Diary / planner', 'Other consumable'] },
-  { id: 'tech', label: 'Devices & software', items: ['Laptop / tablet (under $300)', 'External hard drive / backup', 'Software subscriptions', 'Other device / software'] },
+  { id: 'tech', label: 'Devices & software', items: ['Laptop / tablet (under AUD $300)', 'External hard drive / backup', 'Software subscriptions', 'Other device / software'] },
   { id: 'fees', label: 'Professional & association fees', items: ['Administrative / secretary association dues', 'Union fees', 'Other professional fee'] },
 ];
 
 /* ---- Sole trader (business operating costs, no PPE) ---- */
 export const SOLE_D5_CATS: readonly D5Cat[] = [
   { id: 'software', label: 'Software & subscriptions', items: ['Accounting / invoicing software', 'Website hosting & domain', 'Email & productivity subscriptions', 'Design / marketing tools', 'Other subscription'] },
-  { id: 'hardware', label: 'Computing hardware (under $300 each)', items: ['Laptop / desktop', 'Monitor', 'Keyboard & mouse', 'External hard drives & backups', 'Printer / scanner', 'Other hardware'] },
-  { id: 'operating', label: 'Operating equipment & consumables', items: ['Office stationery', 'Business cards & marketing print', 'Packaging & postage', 'Small tools / equipment (under $300)', 'Other operating cost'] },
+  { id: 'hardware', label: 'Computing hardware (under AUD $300 each)', items: ['Laptop / desktop', 'Monitor', 'Keyboard & mouse', 'External hard drives & backups', 'Printer / scanner', 'Other hardware'] },
+  { id: 'operating', label: 'Operating equipment & consumables', items: ['Office stationery', 'Business cards & marketing print', 'Packaging & postage', 'Small tools / equipment (under AUD $300)', 'Other operating cost'] },
   { id: 'premises', label: 'Premises & storage', items: ['Storage space / depot rent', 'Dedicated business parking', 'Other premises cost'] },
   { id: 'fees', label: 'Licences & professional fees', items: ['Business / trade licence', 'Industry association membership', 'Professional indemnity / public liability insurance', 'Other fee'] },
 ];
@@ -207,7 +207,7 @@ export const RETAIL_D5_CATS: readonly D5Cat[] = [
 export const TECH_D5_CATS: readonly D5Cat[] = [
   { id: 'hardware', label: 'Tech equipment', items: ['Laptop / MacBook (work duties)', 'Mechanical keyboard', 'Ergonomic mouse', 'Multi-monitor setup', 'Webcam', 'Noise-cancelling headset', 'External drives / NAS', 'Other hardware'] },
   { id: 'software', label: 'Software, cloud & subscriptions', items: ['Cloud subscriptions', 'Developer tool licences', 'Code editors / specialised software', 'VPN / security access (un-reimbursed)', 'Other subscription'] },
-  { id: 'homeoffice', label: 'Home-office assets (under $300 each)', items: ['Office chair', 'Desk / sit-stand desk', 'Monitor stand', 'Desk lamp', 'Other home-office asset'] },
+  { id: 'homeoffice', label: 'Home-office assets (under AUD $300 each)', items: ['Office chair', 'Desk / sit-stand desk', 'Monitor stand', 'Desk lamp', 'Other home-office asset'] },
   { id: 'fees', label: 'Certifications & association fees', items: ['Professional / industry association fees', 'Certification maintenance', 'Other fee'] },
 ];
 
