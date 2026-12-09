@@ -413,7 +413,8 @@ export function mountAssistant(opts: AssistantOptions): AssistantHandle {
         if (top < 80) break;
         if (!covers(r.left, top, r.width, r.height)) return setSpot(k * step, false);
       }
-      setSpot(0, true);
+      // Never tuck on a phone: the mascot must stay fully on screen there.
+      setSpot(0, !matchMedia('(max-width: 639px)').matches);
     };
     const looks: number[] = [];
     // Three times: once the move has settled, once the page's entrances have landed, and once more for slow ones.

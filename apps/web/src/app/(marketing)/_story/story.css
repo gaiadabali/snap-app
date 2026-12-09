@@ -138,7 +138,7 @@
 .sa-step--white .sa-card { border: 1px solid var(--sa-mist); box-shadow: none; }
 
 .sa-alert { display: flex; gap: 12px; align-items: center; margin: 0 0 20px; padding: 12px 16px; background: var(--sa-tint); border-radius: 10px; font-weight: 600; font-size: 0.9375rem; }
-.sa-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sa-orange); flex: none; }
+.story-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sa-orange); flex: none; }
 .sa-budgets li { display: grid; grid-template-columns: 88px 1fr auto; gap: 12px; align-items: center; padding: 8px 0; font-size: 0.9375rem; }
 .sa-budgets b { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
 .sa-budgets small { font-weight: 400; color: var(--sa-slate); font-size: 0.8125rem; }

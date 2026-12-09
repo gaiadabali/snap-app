@@ -68,7 +68,18 @@
   @media (max-width: 639px) {
     .sa-root {
       --sa-orb: 58px;
-      --sa-edge: 14px;
+      --sa-edge: 20px;
+    }
+    /* On a phone the mascot is never tucked off the edge: it stays fully on screen (index.ts also never sets sa-tuck here). */
+    .sa-root.sa-tuck .sa-launcher {
+      transform: none;
+    }
+    .sa-root.sa-tuck :is(.sa-orb, .sa-anchor, .sa-pill, .sa-dot, .sa-teaser, .sa-dock.is-home) {
+      opacity: 1;
+      visibility: visible;
+    }
+    .sa-root.sa-tuck .sa-launcher::after {
+      display: none;
     }
   }
 
@@ -125,26 +136,17 @@
     -webkit-tap-highlight-color: transparent;
     transition: transform 0.34s var(--s-spring);
   }
-  /* A white orb with a soft blue ring and shadow. */
+  /* The orb is only the mascot's seat now: no plate, ring or glow behind Snapper (owner, 2026-12-09). It keeps its size
+     because dock.ts fits the mascot to it and it is the tap target. */
   .sa-orb {
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background: radial-gradient(90% 90% at 32% 18%, var(--s-card), var(--s-brand-soft) 130%);
-    box-shadow:
-      0 0 0 1px var(--s-edge-2),
-      0 0 0 5px var(--s-brand-tint),
-      var(--s-shadow-2);
-    transition: box-shadow 0.34s var(--s-ease);
+    background: none;
+    box-shadow: none;
   }
   .sa-launcher:is(:hover, :focus-visible) {
     transform: translateY(-3px);
-  }
-  .sa-launcher:is(:hover, :focus-visible) .sa-orb {
-    box-shadow:
-      0 0 0 1px var(--s-edge-2),
-      0 0 0 8px rgb(234 84 45 / 0.16),
-      var(--s-shadow-2);
   }
   .sa-launcher:active {
     transform: scale(0.94, 0.9);
@@ -663,16 +665,6 @@
       width 0.62s var(--s-ease),
       height 0.62s var(--s-ease),
       margin 0.62s var(--s-ease);
-  }
-  .sa-stage::before {
-    content: '';
-    position: absolute;
-    left: -30%;
-    right: -30%;
-    top: 16%;
-    bottom: -8%;
-    background: radial-gradient(closest-side, rgb(234 84 45 / 0.2), transparent);
-    pointer-events: none;
   }
   .sa-panel[data-phase='chat'] .sa-stage {
     left: 12px;
