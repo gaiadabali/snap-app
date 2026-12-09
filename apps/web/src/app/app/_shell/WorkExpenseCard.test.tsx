@@ -54,16 +54,16 @@ describe('WorkExpenseCard (web)', () => {
     const html = render(docket);
     expect(html).toContain('Work lines');
     expect(html).toContain('Hammer 450g');
-    expect(html).toContain('$25.00');
+    expect(html).toContain('AUD $25.00');
     expect(html.match(/type="checkbox"/g)?.length).toBe(3);
     expect(html.match(/checked=""/g)?.length).toBe(1);
     expect(html).toContain('aria-label="Work category for Hammer 450g"');
-    expect(html).toContain('Marked for work: $25.00');
+    expect(html).toContain('Marked for work: AUD $25.00');
     // The card's status says what goes, GST included, for which year, and that the rest stays out.
-    expect(html).toContain('1 work line ($25.00, GST included) included in your 2025-26 deductions for Free Tax Returns. The rest of the receipt stays out.');
+    expect(html).toContain('1 work line (AUD $25.00, GST included) included in your 2025-26 deductions for Free Tax Returns. The rest of the receipt stays out.');
     // Read-only: the marked line is listed, nothing to tick.
     const ro = render(docket, false);
-    expect(ro).toContain('Hammer 450g · $25.00 · Work tools and equipment');
+    expect(ro).toContain('Hammer 450g · AUD $25.00 · Work tools and equipment');
     expect(ro).not.toContain('type="checkbox"');
   });
 });

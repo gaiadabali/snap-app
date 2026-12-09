@@ -124,7 +124,7 @@ describeIfDb('alerts, flags and deductible highlight', () => {
     const dups = res.flags.filter((x) => x.kind === 'duplicate_receipt');
     expect(dups).toHaveLength(2);
     expect(dups[0]!.detail).toContain('Sunrise Bakery');
-    expect(dups[0]!.detail).toContain('$23.40');
+    expect(dups[0]!.detail).toContain('AUD $23.40');
     expect(res.disclaimer).toMatch(/do not say anything is wrong or fraudulent/);
   });
 

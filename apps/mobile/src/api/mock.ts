@@ -2431,7 +2431,7 @@ function perMonthFor(target: string, saved: string, targetDate: string): string 
 }
 
 function formatDue(v: string): string {
-  return `$${Number(v).toFixed(2)}`;
+  return `AUD $${Number(v).toFixed(2)}`;
 }
 
 // ── helpers ────────────────────────────────────────────────────────────────

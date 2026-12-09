@@ -18,7 +18,8 @@
 type CurrencyStyle = { symbol: string; decimals: 0 | 2; group: string; point: string; space: boolean };
 
 const STYLES: Record<string, CurrencyStyle> = {
-  AUD: { symbol: '$', decimals: 2, group: ',', point: '.', space: false },
+  // Australian dollars are always written "AUD $12.50", never a bare "$" (owner decision 2026-12-09).
+  AUD: { symbol: 'AUD $', decimals: 2, group: ',', point: '.', space: false },
   IDR: { symbol: 'Rp', decimals: 0, group: '.', point: ',', space: true },
 };
 
@@ -28,9 +29,10 @@ function styleFor(currency: string | null | undefined): CurrencyStyle {
   return STYLES[code] ?? { symbol: code, decimals: 2, group: ',', point: '.', space: true };
 }
 
-/** What an amount input shows before the number: `$`, `Rp`, else the ISO code. */
+/** What an amount input shows before the number: `$`, `Rp`, else the ISO code. The field's own prefix, not an amount: amounts shown to people go through `formatMoney` ("AUD $12.50"). */
 export function currencySymbol(currency: string | null | undefined): string {
-  return styleFor(currency).symbol;
+  const code = (currency || 'AUD').toUpperCase();
+  return code === 'AUD' ? '$' : styleFor(currency).symbol;
 }
 
 /** Decimal places an amount input should prefill: 2 for AUD, 0 for rupiah. */
@@ -75,7 +77,7 @@ export function formatMoney(
 
 /**
  * A total over documents that may be in different currencies: one figure per
- * currency ("Rp 70.900 + $12.50"), never one sum. Adding Rp 70,900 to $12.50 is
+ * currency ("Rp 70.900 + AUD $12.50"), never one sum. Adding Rp 70,900 to $12.50 is
  * a number in no currency at all. A document with no currency counts in
  * `fallback` (the workspace's).
  */

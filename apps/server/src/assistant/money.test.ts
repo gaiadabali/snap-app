@@ -45,8 +45,8 @@ describe('amounts as Australians write them', () => {
 
   it('formats without floating point', () => {
     expect(microFromDecimal('1.8500')).toBe(1_850_000n);
-    expect(formatAud(1_850_000n)).toBe('$1.85');
-    expect(formatAud(1_000_000_000n)).toBe('$1,000.00');
+    expect(formatAud(1_850_000n)).toBe('AUD $1.85');
+    expect(formatAud(1_000_000_000n)).toBe('AUD $1,000.00');
     expect(formatCents(37_000n)).toBe('3.7 cents');
     expect(microToDecimal(110_000_000n)).toBe('110.00');
     expect(microToDecimal(82_500_000n)).toBe('82.50');

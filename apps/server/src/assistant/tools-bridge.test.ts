@@ -11,8 +11,8 @@ describe('pre-tools: figures from code, before the model', () => {
     const r = runPreTools('how much GST is in $110');
     expect(r.verified).toHaveLength(1);
     expect(r.verified[0]?.tool).toBe('gst_on_purchase');
-    expect(r.verified[0]?.answer).toContain('The GST in $110.00 is $10.00');
-    expect(r.verified[0]?.figures).toBe('GST-inclusive $110.00; GST $10.00; excluding GST $100.00');
+    expect(r.verified[0]?.answer).toContain('The GST in AUD $110.00 is AUD $10.00');
+    expect(r.verified[0]?.figures).toBe('GST-inclusive AUD $110.00; GST AUD $10.00; excluding GST AUD $100.00');
     expect(r.amounts.has(key('10'))).toBe(true);
     expect(r.amounts.has(key('110'))).toBe(true);
     expect(r.amounts.has(key('100'))).toBe(true);
@@ -21,8 +21,8 @@ describe('pre-tools: figures from code, before the model', () => {
   });
 
   it('reads "1,000 dollars" and a bare number when GST is mentioned', () => {
-    expect(runPreTools('GST in 1,000 dollars?').verified[0]?.answer).toContain('$90.91');
-    expect(runPreTools('what is the gst on 55').verified[0]?.answer).toContain('$5.00');
+    expect(runPreTools('GST in 1,000 dollars?').verified[0]?.answer).toContain('AUD $90.91');
+    expect(runPreTools('what is the gst on 55').verified[0]?.answer).toContain('AUD $5.00');
   });
 
   it('a docket with a GST-free portion is ONE purchase: $32.20 with $16.80 GST-free → GST $1.40', () => {
@@ -35,8 +35,8 @@ describe('pre-tools: figures from code, before the model', () => {
     ]) {
       const out = runPreTools(q);
       expect(out.verified.map((v) => v.tool)).toEqual(['gst_on_purchase']);
-      expect(out.verified[0]?.answer).toContain('$1.40');
-      expect(out.verified[0]?.figures).toContain('GST-free part $16.80');
+      expect(out.verified[0]?.answer).toContain('AUD $1.40');
+      expect(out.verified[0]?.figures).toContain('GST-free part AUD $16.80');
       expect(out.amounts.has(key('1.40'))).toBe(true);
       expect(out.amounts.has(key('1.53'))).toBe(false);
     }
@@ -46,7 +46,7 @@ describe('pre-tools: figures from code, before the model', () => {
     for (const text of ['I charge $200 plus GST, how much GST?', 'invoice is $200 ex GST', '$200 excluding GST']) {
       const r = runPreTools(text);
       expect(r.verified[0]?.tool, text).toBe('gst_on_sale');
-      expect(r.verified[0]?.answer).toContain('$20.00');
+      expect(r.verified[0]?.answer).toContain('AUD $20.00');
       expect(r.amounts.has(key('220'))).toBe(true);
     }
     expect(runPreTools('$200 plus GST').percents.has(key('10'))).toBe(true);
@@ -62,7 +62,7 @@ describe('pre-tools: figures from code, before the model', () => {
 
   it('"tax invoice" without an amount → the rules at the threshold', () => {
     const r = runPreTools('what does a tax invoice need to show?');
-    expect(r.verified[0]?.answer).toContain('$82.50');
+    expect(r.verified[0]?.answer).toContain('AUD $82.50');
     expect(r.verified[0]?.answer).toContain('"tax invoice"');
   });
 

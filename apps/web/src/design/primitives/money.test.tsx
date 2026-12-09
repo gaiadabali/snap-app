@@ -14,7 +14,7 @@ const text = (html: string) =>
 
 describe('<Money> currency', () => {
   it('defaults to AUD outside a workspace', () => {
-    expect(text(renderToStaticMarkup(<Money amount="1234.5" />))).toBe('$1,234.50');
+    expect(text(renderToStaticMarkup(<Money amount="1234.5" />))).toBe('AUD $1,234.50');
   });
 
   it("defaults to the workspace's currency inside one", () => {
@@ -32,7 +32,7 @@ describe('<Money> currency', () => {
         <Money amount="4.99" currency="AUD" />
       </WorkspaceCurrency>,
     );
-    expect(text(html)).toBe('$4.99');
+    expect(text(html)).toBe('AUD $4.99');
   });
 });
 

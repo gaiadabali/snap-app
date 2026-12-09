@@ -118,12 +118,12 @@ export function microToDecimal(micro: bigint): string {
   return `${whole}.${frac.padEnd(2, '0')}`;
 }
 
-/** micro-dollars → "$1,234.50" for display. */
+/** micro-dollars → "AUD $1,234.50" for display. */
 export function formatAud(micro: bigint): string {
   const cents = (micro + 5_000n) / 10_000n;
   const whole = cents / 100n;
   const c = (cents % 100n).toString().padStart(2, '0');
-  return `$${Number(whole).toLocaleString('en-AU')}.${c}`;
+  return `AUD $${Number(whole).toLocaleString('en-AU')}.${c}`;
 }
 
 /** micro-dollars → "3.7 cents" (for amounts under a dollar). */

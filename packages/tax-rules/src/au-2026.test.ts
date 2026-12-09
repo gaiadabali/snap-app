@@ -147,7 +147,7 @@ describe('money as printed in Australia', () => {
   });
 
   it('prints the same way', () => {
-    expect(formatLocalAmount('1234.5', AUD)).toMatch(/1,234\.50/);
+    expect(formatLocalAmount('1234.5', AUD)).toBe('AUD $1,234.50');
   });
 });
 

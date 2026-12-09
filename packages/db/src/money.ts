@@ -169,5 +169,5 @@ export function formatAud(value: Money): string {
   const whole = cents / 100n;
   const frac = (cents % 100n).toString().padStart(2, '0');
   const grouped = whole.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  return `${negative ? '-' : ''}$${grouped}.${frac}`;
+  return `${negative ? '-' : ''}AUD $${grouped}.${frac}`;
 }

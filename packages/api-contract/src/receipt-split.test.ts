@@ -194,8 +194,8 @@ describe('toUnits / formatAud', () => {
     expect(() => toUnits('abc')).toThrow();
   });
   it('prints dollars', () => {
-    expect(formatAud(123456n)).toBe('$1,234.56');
-    expect(formatAud(5n)).toBe('$0.05');
-    expect(formatAud(-500n)).toBe('-$5.00');
+    expect(formatAud(123456n)).toBe('AUD $1,234.56');
+    expect(formatAud(5n)).toBe('AUD $0.05');
+    expect(formatAud(-500n)).toBe('-AUD $5.00');
   });
 });

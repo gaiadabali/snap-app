@@ -70,8 +70,8 @@ describe('receipt flags', () => {
   it('flags totals that do not add up', () => {
     const d = doc({ taxExclusiveAmount: '9.0000', taxAmount: '0.9000', payableAmount: '14.9000' });
     const f = receiptFlags(d, [d]).find((x) => x.kind === 'altered_total');
-    expect(f?.detail).toContain('$9.90');
-    expect(f?.detail).toContain('$14.90');
+    expect(f?.detail).toContain('AUD $9.90');
+    expect(f?.detail).toContain('AUD $14.90');
   });
 
   it('flags lines that do not sum to the total', () => {

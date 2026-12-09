@@ -76,20 +76,20 @@ describe('workExpenseStatus', () => {
     it('an everyday receipt with one work line: that line goes, GST included, the rest stays out', () => {
       expect(workExpenseStatus(docket)).toEqual({
         kind: 'counted',
-        text: '1 work line ($25.00, GST included) included in your 2025-26 deductions for Free Tax Returns. The rest of the receipt stays out.',
+        text: '1 work line (AUD $25.00, GST included) included in your 2025-26 deductions for Free Tax Returns. The rest of the receipt stays out.',
       });
     });
     it('a work receipt with a line in another work category: both parts, and the rest under its name', () => {
       const s = workExpenseStatus({ ...docket, taxLabel: 'D3', engineRowId: 'washPowder', category: 'Work clothing: laundry' });
-      expect(s.text).toBe('Included in your 2025-26 deductions for Free Tax Returns: 1 work line ($25.00, GST included), and the rest ($39.30) as Work clothing: laundry.');
+      expect(s.text).toBe('Included in your 2025-26 deductions for Free Tax Returns: 1 work line (AUD $25.00, GST included), and the rest (AUD $39.30) as Work clothing: laundry.');
     });
     it('a supplier-filed work receipt: the lines count, the rest waits for a confirm', () => {
       const s = workExpenseStatus({ ...docket, taxLabel: 'D3', engineRowId: 'washPowder', categorySource: 'supplier' });
-      expect(s).toEqual({ kind: 'to_confirm', text: '1 work line ($25.00, GST included) included in your 2025-26 deductions. Confirm the category to include the rest ($39.30) too.' });
+      expect(s).toEqual({ kind: 'to_confirm', text: '1 work line (AUD $25.00, GST included) included in your 2025-26 deductions. Confirm the category to include the rest (AUD $39.30) too.' });
     });
     it('a tax invoice printed before GST: the line is counted with its GST', () => {
       const s = workExpenseStatus({ ...docket, payableAmount: '165.00', taxAmount: '15.00', lines: [l(1, '100.00', 't'), l(2, '50.00')] });
-      expect(s.text).toContain('1 work line ($110.00, GST included)');
+      expect(s.text).toContain('1 work line (AUD $110.00, GST included)');
     });
     it('no total, over-read lines, and a discount on its own say so', () => {
       expect(workExpenseStatus({ ...docket, payableAmount: '0' }).kind).toBe('not_counted');

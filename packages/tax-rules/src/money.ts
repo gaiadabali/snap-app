@@ -246,7 +246,9 @@ export function formatLocalAmount(amount: string, currency: CurrencySpec): strin
     minimumFractionDigits: currency.minorUnits,
     maximumFractionDigits: currency.minorUnits,
   });
-  return `${currency.symbol}${currency.symbol.length > 1 ? ' ' : ''}${body}`;
+  // Australian dollars are always written "AUD $", never a bare "$" (owner decision 2026-12-09).
+  const symbol = currency.code === 'AUD' ? 'AUD $' : currency.symbol;
+  return `${symbol}${symbol.length > 1 && currency.code !== 'AUD' ? ' ' : ''}${body}`;
 }
 
 function escapeRe(s: string): string {

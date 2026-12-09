@@ -21,7 +21,7 @@ describe('GST on a purchase', () => {
     expect(r.data.gstAmount).toBe('24.2645');
     // The wrong answer three models gave.
     expect(r.answer).not.toContain('26.69');
-    expect(r.answer).toContain('$24.26');
+    expect(r.answer).toContain('AUD $24.26');
   });
 
   it('says so, in the answer itself', () => {
@@ -61,7 +61,7 @@ describe('tax invoice requirements', () => {
   it('knows the $82.50 threshold, which the models did not', () => {
     const under = TOOLS.tax_invoice_requirements({ inclusiveAmount: '60.00' });
     expect(under.data.taxInvoiceRequired).toBe(false);
-    expect(under.answer).toContain('$82.50');
+    expect(under.answer).toContain('AUD $82.50');
 
     const over = TOOLS.tax_invoice_requirements({ inclusiveAmount: '95.00' });
     expect(over.data.taxInvoiceRequired).toBe(true);
@@ -151,8 +151,8 @@ describe('the tool surface itself', () => {
 describe('GST registration', () => {
   it('states the business and non-profit thresholds and the ride-sourcing rule', () => {
     const r = callTool('gst_registration', {});
-    expect(r.answer).toContain('$75,000');
-    expect(r.answer).toContain('$150,000');
+    expect(r.answer).toContain('AUD $75,000');
+    expect(r.answer).toContain('AUD $150,000');
     expect(r.answer).toMatch(/ride-sourcing/);
     expect(r.data.businessThreshold).toBe('75000');
     expect(r.source).toMatch(/23-15/);

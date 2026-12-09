@@ -4,7 +4,7 @@ import { Badge, Card } from '@/design/primitives';
 import { FTR_URL } from '@/lib/ftr-link';
 import { getDeductible, getDocumentFlags } from '@/lib/panels/data';
 
-const dollars = (cents: number): string => `$${(cents / 100).toFixed(2)}`;
+const dollars = (cents: number): string => `AUD $${(cents / 100).toFixed(2)}`;
 
 /**
  * The two reads that sit above a receipt: "check this" flags and the deductible
