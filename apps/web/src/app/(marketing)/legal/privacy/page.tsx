@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: 'Privacy Policy' };
 export default function PrivacyPolicyPage() {
   return (
     <article className="legal-prose">
-      <LegalHeader title={<>Privacy Policy</>} meta={<>Draft — last updated 20 October 2026</>} />
+      <LegalHeader title={<>Privacy Policy</>} meta={<>Draft — last updated 9 December 2026</>} />
 
       <p>
         SnapApps (&quot;we&quot;, &quot;us&quot;) provides receipt capture, extraction, ledger, and
@@ -85,6 +85,23 @@ export default function PrivacyPolicyPage() {
           which passes it to the provider running the language model that reads it. That provider
           may be in the United States or another country. Each of them processes the image under its
           own terms.
+        </p>
+        <p>
+          <strong>The chat assistant.</strong> Snapper, the assistant on this website, is an AI
+          assistant, not a person. It can get things wrong, and it cannot see your account or your
+          receipts. When you ask it a question, we send that question, the recent messages in that
+          chat and the page you are on to an AI model provider, OpenRouter, and the model vendors it
+          routes to, so they can write the answer. We attach no account data and no name or email
+          address. We do not keep transcripts of chats. We keep logs for 30 days, and they hold only
+          salted hashes of your IP address and chat session that change every day, plus counts,
+          timings and topic labels, never the words. Please do not type personal details into the
+          chat. The providers may process what you send outside Australia, under their own terms.
+          The chat is optional: nothing requires you to use it, and SnapApps works without it. This
+          matches the chat assistants section of the{' '}
+          <a href="https://god.gaiada.com/trust-and-privacy/#chat-assistants">
+            GOD Group Privacy Notice
+          </a>
+          .
         </p>
         <p>
           Both are disclosures of your personal information outside Australia, and APP 8 of the
